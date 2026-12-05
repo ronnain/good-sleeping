@@ -9,6 +9,8 @@ import { fileURLToPath } from 'url';
 import { ServerPageCacheHandler } from './server-page-cache-handler';
 import { RESPONSE } from './src/app/response';
 
+const CACHE_REFRESH_PREFIX = '/cache-refresh';
+
 
 console.log('startJESUISLA');
 // The Express app is exported so that it can be used by serverless Functions.
@@ -40,30 +42,68 @@ export function app(): express.Express {
     maxAge: '1y'
   }));
 
+  const render = (req: express.Request, res: express.Response, url: string) => {
+    const { protocol, baseUrl, headers } = req;
+    return commonEngine.render({
+      bootstrap,
+      documentFilePath: indexHtml,
+      url: `${protocol}://${headers.host}${url}`,
+      publicPath: browserDistFolder,
+      providers: [{ provide: APP_BASE_HREF, useValue: baseUrl },
+      { provide: HOST_ID, useValue: req.get('host') + url }, // sending host name in provider
+      { provide: USER_AGENT, useValue: req.get('User-Agent') },
+      {
+        provide: RESPONSE,
+        useValue: res
+      }
+      ]
+    });
+  };
+
+  /**
+   * Régénère la page en cache, puis redirige vers elle.
+   *
+   * Une page en cache (public_html/<chemin>.html) est servie directement par Passenger :
+   * une requête vers /articles/xxx n'arrive plus jamais ici, même avec un paramètre.
+   * /cache-refresh/articles/xxx n'a pas de fichier en cache, donc il arrive bien jusqu'à Node.
+   */
+  server.get(`${CACHE_REFRESH_PREFIX}/*`, (req, res, next) => {
+    const targetPath = req.path.slice(CACHE_REFRESH_PREFIX.length) || '/';
+
+    if (!ServerPageCacheHandler.isCacheablePath(targetPath)) {
+      res.status(400).send('Chemin invalide');
+      return;
+    }
+
+    render(req, res, targetPath)
+      .then((html) => {
+        res.set('Cache-Control', 'no-store');
+        if (res.statusCode === 404) {
+          res.send(html);
+          return;
+        }
+        serverPageCacheHandler.save(targetPath + '.html', html);
+        res.redirect(302, targetPath);
+      })
+      .catch((err) => {
+        console.log('Node App Error', err);
+        next(err)
+      });
+  });
+
   // All regular routes use the Angular engine
   server.get('*', (req, res, next) => {
-    const { protocol, originalUrl, baseUrl, headers } = req;
+    const { originalUrl } = req;
 
     console.log('originalUrl', originalUrl);
 
-    commonEngine
-      .render({
-        bootstrap,
-        documentFilePath: indexHtml,
-        url: `${protocol}://${headers.host}${originalUrl}`,
-        publicPath: browserDistFolder,
-        providers: [{ provide: APP_BASE_HREF, useValue: baseUrl },
-        { provide: HOST_ID, useValue: req.get('host') + req.originalUrl }, // sending host name in provider
-        { provide: USER_AGENT, useValue: req.get('User-Agent') },
-        {
-          provide: RESPONSE,
-          useValue: res
-        }
-        ]
-      })
+    render(req, res, originalUrl)
       .then((html) => {
-        if (res.statusCode !== 404) {
-          serverPageCacheHandler.save(originalUrl + '.html', html);
+        // Passenger cherche <chemin>.html sans tenir compte des paramètres :
+        // une page rendue avec des paramètres (?utm_…, ?fbclid…) ne doit pas créer de fichier.
+        const hasQuery = originalUrl.includes('?');
+        if (res.statusCode !== 404 && !hasQuery && ServerPageCacheHandler.isCacheablePath(req.path)) {
+          serverPageCacheHandler.save(req.path + '.html', html);
         }
 
         res.send(html);

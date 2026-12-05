@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { opacityAnimation } from '../animations/opacity.animation';
 import { GoogleAnalyticsService } from '../directives/google-analytics.service';
 import { MailService } from '../services/mail.service';
 import { ProblemFormComponent } from './problem-form/problem-form.component';
 import { EmailFormComponent } from './email-form/email-form.component';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { NgIf, AsyncPipe, NgClass } from '@angular/common';
 
 @Component({
     selector: 'app-retrieve-mail',
@@ -14,9 +14,12 @@ import { NgIf, AsyncPipe } from '@angular/common';
         opacityAnimation
     ],
     standalone: true,
-    imports: [NgIf, EmailFormComponent, ProblemFormComponent, AsyncPipe]
+    imports: [NgIf, NgClass, EmailFormComponent, ProblemFormComponent, AsyncPipe]
 })
 export class RetrieveMailComponent implements OnInit {
+
+  /** `hero` : formulaire compact sur fond nuit (accueil), sans le texte de présentation. */
+  @Input() variant: 'default' | 'hero' = 'default';
 
   step = 0;
 

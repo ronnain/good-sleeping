@@ -1,39 +1,38 @@
- <nav class="navbar">
-   <div>
-      <a class="navbar-brand" routerLink="">
-        Sommeil <span class="blueColor">Profond</span>
-        <img src="https://sommeilprofond.fr/assets/logo/zzzLogomini.png" alt="Logo ZZZ Sommeil Profond" width="50px" />
-      </a>
-   </div>
+<header class="sp-header" [class.sp-header--dark]="isDark" [class.sp-header--open]="menuOpen">
+  <div class="sp-wrap sp-header__bar">
+    <a class="sp-header__brand" routerLink="/" aria-label="Sommeil Profond, retour à l'accueil" (click)="closeMenu()">
+      <app-logo [size]="34" [color]="isDark ? '#F3C969' : '#2A3394'" [wordmark]="true"></app-logo>
+    </a>
 
+    <button
+      type="button"
+      class="sp-header__toggle"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="sp-main-nav"
+      [attr.aria-label]="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
+      (click)="toggleMenu()">
+      <svg *ngIf="!menuOpen" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+      <svg *ngIf="menuOpen" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
 
-  <!-- Display only on small size -->
-  <button mat-button [matMenuTriggerFor]="menu" *ngIf="isBrowser && !bigScreen" class="smallMenu">
-    <span class="material-icons">menu</span>
-  </button>
-  <mat-menu #menu="matMenu" xPosition="before" class="smallMenu">
-    <a mat-menu-item routerLink="" class="nav-link">Accueil</a>
-    <a mat-menu-item routerLink="articles" class="nav-link">Articles</a>
-    <a mat-menu-item routerLink="bonus" class="nav-link">Bonus</a>
-    <a mat-menu-item routerLink="a-propos" class="nav-link">Qui suis-je ?</a>
-    <a mat-menu-item routerLink="contact" class="nav-link">Contact</a>
-  </mat-menu>
-
-  <div id="bigScreenMenu" *ngIf="bigScreen || !isBrowser">
-    <ul class="nav">
-      <li class="nav-item" [ngClass]="{'active': isArticlesTabActive}">
-        <alink routerPath="articles" linkClass="nav-link" linkCategory="header" linkContent="Articles" (activeLink)="isArticlesTabActive = $event"></alink>
-      </li>
-      <li class="nav-item" [ngClass]="{'active': isBonusTabActive}">
-        <alink routerPath="bonus" linkClass="nav-link" linkCategory="header" linkContent="Bonus" (activeLink)="isBonusTabActive = $event"></alink>
-      </li>
-      <li class="nav-item" [ngClass]="{'active': isAProposTabActive}">
-        <alink routerPath="a-propos" linkClass="nav-link" linkCategory="header" linkContent="Qui suis-je?" (activeLink)="isAProposTabActive = $event"></alink>
-      </li>
-      <li class="nav-item" [ngClass]="{'active': isContactTabActive}">
-        <alink routerPath="contact" linkClass="nav-link" linkCategory="header" linkContent="Contact" (activeLink)="isContactTabActive = $event"></alink>
-      </li>
-    </ul>
+    <nav id="sp-main-nav" class="sp-nav" aria-label="Navigation principale">
+      <ul class="sp-nav__list">
+        <li (click)="closeMenu()">
+          <alink routerPath="articles" linkClass="sp-nav__link" linkCategory="header" linkContent="Articles"></alink>
+        </li>
+        <li (click)="closeMenu()">
+          <alink routerPath="articles" [queryParams]="testsQueryParams" linkClass="sp-nav__link" linkCategory="header" linkContent="Tests du sommeil"></alink>
+        </li>
+        <li (click)="closeMenu()">
+          <alink routerPath="a-propos" linkClass="sp-nav__link" linkCategory="header" linkContent="Qui suis-je&nbsp;?"></alink>
+        </li>
+        <li (click)="closeMenu()">
+          <alink routerPath="contact" linkClass="sp-nav__link" linkCategory="header" linkContent="Contact"></alink>
+        </li>
+      </ul>
+      <div class="sp-nav__cta" (click)="closeMenu()">
+        <alink routerPath="bonus" [linkClass]="isDark ? 'sp-btn sp-btn--lune' : 'sp-btn sp-btn--nuit'" linkCategory="header" linkContent="Guide gratuit"></alink>
+      </div>
+    </nav>
   </div>
-</nav>
-
+</header>

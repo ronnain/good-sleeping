@@ -22,6 +22,9 @@ export class EmailFormComponent implements OnInit {
 
   @Input() fromComponent: string;
 
+  /** `hero` : champs natifs compacts, pensés pour le fond nuit de l'accueil. */
+  @Input() variant: 'default' | 'hero' = 'default';
+
   @Output() mailStoredSuccess = new EventEmitter<boolean>();
 
   @Output() submitEmail = new EventEmitter<void>();

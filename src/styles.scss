@@ -1,87 +1,177 @@
 @import "socialButtonsStyles.css";
 
+/* ==========================================================================
+   Charte Sommeil Profond — Nuit / Indigo / Lune
+   Sora pour les titres et l'interface, Literata pour la lecture.
+   ========================================================================== */
 :root {
-  --primary-main: #0d0d6d;
-  --secondary-main: black;
-  --accent-color: #fe0000;
-  --text-accent-color: black;
-  --main-background-color: white;  /* 1b1b58 */
-  --main-text-color: #212529;
-  --secondary-text-color: #383838;
-  --third-text-color: #6c757d;
-  --title-text-color: var(--secondary-text-color);
-  --grey-background-color: #f4f5f9;
+  /* Palette */
+  --sp-nuit: #0E1330;
+  --sp-nuit-2: #1B2150;        /* surfaces sur fond nuit */
+  --sp-nuit-line: #2E3670;     /* séparateurs sur fond nuit */
+  --sp-indigo: #2A3394;        /* liens, boutons */
+  --sp-indigo-dark: #161C66;
+  --sp-indigo-soft: #ECEEFF;
+  --sp-lune: #F3C969;          /* CTA sur fond nuit */
+  --sp-lune-soft: #FFF4D6;
+  --sp-brume: #AEB6FF;         /* détails */
+  --sp-brume-light: #C9CEF5;
+  --sp-aube: #F7F7FB;          /* fond */
+  --sp-surface: #ffffff;
+  --sp-text: #161A2E;
+  --sp-text-2: #3D4360;
+  --sp-gris: #5A6078;
+  --sp-line: #DCDFEE;
+  --sp-line-soft: #E6E8F2;
+  --sp-on-nuit: #EDEFFA;
 
-  --body-color: #212529;
+  /* Typographie */
+  --font-ui: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-read: "Literata", Georgia, "Times New Roman", serif;
+
+  /* Mise en page */
+  --sp-max-width: 1200px;
+  --sp-gutter: 32px;
+  --sp-radius: 20px;
+  --sp-header-height: 76px;
+
+  /* Anciennes variables, rebranchées sur la charte (quiz, admin, popups) */
+  --primary-main: var(--sp-indigo);
+  --secondary-main: var(--sp-nuit);
+  --accent-color: var(--sp-lune);
+  --text-accent-color: var(--sp-nuit);
+  --main-background-color: var(--sp-surface);
+  --main-text-color: var(--sp-text);
+  --secondary-text-color: var(--sp-text-2);
+  --third-text-color: var(--sp-gris);
+  --title-text-color: var(--sp-nuit);
+  --grey-background-color: var(--sp-aube);
+
+  --body-color: var(--sp-text);
   --flip-time: 400ms;
-  --header-background-color: white;
-  --footer-background-color: whitesmoke;
-  --footer-bold-color: #e6e5e5;
+  --header-background-color: var(--sp-surface);
+  --footer-background-color: var(--sp-nuit);
+  --footer-bold-color: var(--sp-nuit-2);
   --div-container-background-color: transparent;
   --mat-form-field-color: var(--accent-color);
 
-  --link-color: #18007a;
-  --link-color-hover: #3300ff;
+  --link-color: var(--sp-indigo);
+  --link-color-hover: var(--sp-indigo-dark);
 
-  --blockquote-background: #f9f9f9;
-  --blockquote-border: #ccc;
+  --blockquote-background: var(--sp-aube);
+  --blockquote-border: var(--sp-line);
 
-  --box-shadow-articles: 1px 1px 4px rgb(99 99 101);
-  --box-shadow-articles-hover: 2px 2px 8px rgba(99 99 101);
+  --box-shadow-articles: 0 1px 3px rgba(14, 19, 48, 0.12);
+  --box-shadow-articles-hover: 0 8px 24px rgba(14, 19, 48, 0.14);
 
   --button-binary-action-valid: var(--primary-main);
   --button-binary-action-refuse: #fe0000;
 
-  --button-submit-email-background: var(--primary-main);
+  --button-submit-email-background: var(--sp-indigo);
   --button-submit-email-color: white;
 
   // Overide material design
   --mdc-filled-text-field-container-color: transparent;
 }
 
-// html[data-theme='dark'] {
-//   --primary-main: #0f0fbb;
-//   --secondary-main: black;
-//   --accent-color: #ffe100;
-//   --text-accent-color: black;
-//   --main-background-color: #0f0f3b;  /* 1b1b58 */
-//   --main-text-color: white;
-//   --secondary-text-color: #ededfd;
-//   --third-text-color: #b5b7b9;
-//   --title-text-color: var(--secondary-text-color);
-
-//   --body-color: white;
-//   --flip-time: 400ms;
-//   --header-background-color: #0c0c5e;
-//   --footer-background-color: #0f0f35;
-//   --footer-bold-color: #0b0b24;
-//   --div-container-background-color: #12126b;
-//   --mat-form-field-color: var(--accent-color);
-//   --grey-background-color: #12126b;
-
-
-//   --link-color: var(--accent-color);
-//   --link-color-hover: #fff7b9;
-
-//   --blockquote-background: var(--primary-main);
-//   --blockquote-border: #0a0a92;
-
-//   --box-shadow-articles: none;
-//   --box-shadow-articles-hover: none;
-
-//   --button-binary-action-valid: var(--primary-main);
-//   --button-binary-action-refuse: #fe0000;
-
-//   --button-submit-email-background: var(--accent-color);
-//   --button-submit-email-color: var(--text-accent-color);
-// }
-
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   background-color: var(--main-background-color);
-  font-family: "Raleway", sans-serif;
-  margin-top: 80px;
+  font-family: var(--font-ui);
   color: var(--body-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-ui);
+  color: var(--title-text-color);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Conteneur commun des nouvelles sections */
+.sp-wrap {
+  max-width: var(--sp-max-width);
+  margin: 0 auto;
+  padding-left: var(--sp-gutter);
+  padding-right: var(--sp-gutter);
+}
+
+@media (max-width: 575px) {
+  :root {
+    --sp-gutter: 20px;
+    --sp-header-height: 68px;
+  }
+}
+
+/* Boutons de la charte */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+
+  &:hover { text-decoration: none; }
+  &:focus-visible { outline: 3px solid var(--sp-brume); outline-offset: 2px; }
+
+  &--lune { background: var(--sp-lune); color: var(--sp-nuit); }
+  &--lune:hover { background: #F7D78A; color: var(--sp-nuit); }
+
+  &--indigo { background: var(--sp-indigo); color: #fff; }
+  &--indigo:hover { background: var(--sp-indigo-dark); color: #fff; }
+
+  &--nuit { background: var(--sp-nuit); color: #fff; }
+  &--nuit:hover { background: var(--sp-indigo-dark); color: #fff; }
+
+  &--outline { background: transparent; color: var(--sp-indigo); border: 1.5px solid var(--sp-indigo); }
+  &--outline:hover { background: var(--sp-indigo-soft); color: var(--sp-indigo-dark); }
+}
+
+.sp-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sp-gris);
+}
+
+.sp-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--sp-indigo-soft);
+  color: var(--sp-indigo);
+}
+
+.sp-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .container {
@@ -116,7 +206,7 @@ hr {
   cursor: not-allowed;
 }
 .mat-tab-group {
-  font-family: "Raleway", sans-serif;
+  font-family: var(--font-ui);
 }
 
 .transparent {
@@ -141,14 +231,16 @@ a:hover {
 }
 
 .article {
-  text-align: justify;
+  text-align: left;
 }
 
 .article h1,
-h2,
-h3 {
-  font-weight: 600;
-  line-height: 1em;
+.article h2,
+.article h3,
+.article h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--title-text-color);
 }
 
@@ -161,23 +253,17 @@ h3 {
 .article h2 {
   font-size: 2rem;
   margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-.article h3 {
-  font-size: 1.75rem;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .article h3 {
   font-size: 1.5rem;
   margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 .article h4 {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   margin-top: 2rem;
   margin-bottom: 1rem;
 }

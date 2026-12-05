@@ -1,21 +1,47 @@
-<div class="emailform">
+<div class="emailform" [class.emailform--hero]="variant === 'hero'">
     <form (ngSubmit)="onSubmit(mailAdress)" #mailAdress="ngForm">
-        <mat-form-field>
-            <mat-label>Prénom</mat-label>
-            <input matInput placeholder="Romain" name="firstName" ngModel required>
-        </mat-form-field><br/>
 
-        <mat-form-field style="width:300px !important;max-width: 100%;">
-            <mat-label>Adresse mail</mat-label>
-            <input matInput placeholder="romain@gmail.com" name="email" ngModel required email>
-        </mat-form-field><br/>
+        <!-- Variante compacte sur fond nuit (accueil) -->
+        <ng-container *ngIf="variant === 'hero'; else defaultFields">
+            <div class="hero-form">
+                <label class="hero-form__field">
+                    <span class="hero-form__label">Prénom</span>
+                    <input type="text" name="firstName" placeholder="Camille" autocomplete="given-name" ngModel required>
+                </label>
+                <label class="hero-form__field hero-form__field--email">
+                    <span class="hero-form__label">E-mail</span>
+                    <input type="email" name="email" placeholder="camille@mail.fr" autocomplete="email" inputmode="email" ngModel required email>
+                </label>
+                <button class="hero-form__submit" id="btnSaveMail" type="submit" [disabled]="mailAdress.invalid || !agreement">Recevoir le guide</button>
+            </div>
 
-        <div *ngIf="mailAdress.value.firstName && mailAdress.value.email">
-            <mat-checkbox name="agreement" [(ngModel)]="agreement"><span class="wrap">J'ai pris connaissance des conditions d'utilisation de mes informations:</span></mat-checkbox><br/>
-            <p class="smallText">Votre email est collecté pour vous faire parvenir le bonus, les nouveaux articles ainsi que les offres commerciales, dans le strict respect de la réglementation européenne sur la collecte des données. Un lien de désabonnement sera disponible dans chaque mail envoyé. La politique de confidentialité est accessible depuis un lien situé en bas de cette page.</p>
-        </div>
+            <div class="hero-form__consent" *ngIf="mailAdress.value.firstName && mailAdress.value.email">
+                <label class="hero-form__checkbox">
+                    <input type="checkbox" name="agreement" [(ngModel)]="agreement">
+                    <span>J'ai pris connaissance des conditions d'utilisation de mes informations&nbsp;:</span>
+                </label>
+                <p class="smallText">Votre email est collecté pour vous faire parvenir le bonus, les nouveaux articles ainsi que les offres commerciales, dans le strict respect de la réglementation européenne sur la collecte des données. Un lien de désabonnement sera disponible dans chaque mail envoyé. La politique de confidentialité est accessible depuis un lien situé en bas de cette page.</p>
+            </div>
+        </ng-container>
 
-        <button class="btnSubmit" id="btnSaveMail" type="submit" [disabled]="mailAdress.invalid || !agreement">Valider</button>
+        <ng-template #defaultFields>
+            <mat-form-field>
+                <mat-label>Prénom</mat-label>
+                <input matInput placeholder="Romain" name="firstName" ngModel required>
+            </mat-form-field><br/>
+
+            <mat-form-field style="width:300px !important;max-width: 100%;">
+                <mat-label>Adresse mail</mat-label>
+                <input matInput placeholder="romain@gmail.com" name="email" ngModel required email>
+            </mat-form-field><br/>
+
+            <div *ngIf="mailAdress.value.firstName && mailAdress.value.email">
+                <mat-checkbox name="agreement" [(ngModel)]="agreement"><span class="wrap">J'ai pris connaissance des conditions d'utilisation de mes informations:</span></mat-checkbox><br/>
+                <p class="smallText">Votre email est collecté pour vous faire parvenir le bonus, les nouveaux articles ainsi que les offres commerciales, dans le strict respect de la réglementation européenne sur la collecte des données. Un lien de désabonnement sera disponible dans chaque mail envoyé. La politique de confidentialité est accessible depuis un lien situé en bas de cette page.</p>
+            </div>
+
+            <button class="btnSubmit" id="btnSaveMail" type="submit" [disabled]="mailAdress.invalid || !agreement">Valider</button>
+        </ng-template>
     </form>
     <mat-progress-bar mode="query" *ngIf="loading" class="verticalSpace"></mat-progress-bar>
     <div *ngIf="showValidation" class="alert alert-success" role="alert">

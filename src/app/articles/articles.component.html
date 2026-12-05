@@ -58,7 +58,7 @@
     <div class="container article articlesList">
 
         <ul class="list-group list-group-flush">
-            <li class="list-group-item" *ngFor="let article of articles | articlesFromCategory: categories[categorySelected].categoryName" @articlesAnimation>
+            <li class="list-group-item" *ngFor="let article of articles | articlesFromCategory: categories[categorySelected].categoryName; let i = index" @articlesAnimation>
                 <div class="container-fluid articleLink noOutline" [routerLink]="['/articles', article.articleName]" (click)="loadArticle(article.articleName)">
                     <div class="row d-flex flex-wrap align-items-center noOutline">
                         <div class="col-sm-4 align-middle articlesList-wrapper-img">
@@ -68,7 +68,7 @@
                                 <source  media="(min-width: 768px)" srcset="{{imgPath}}{{article.img}}/articles/xm.jpg">
                                 <source  media="(min-width: 576px)" srcset="{{imgPath}}{{article.img}}/articles/m.jpg">
                                 <source  media="(min-width: 380px)" srcset="{{imgPath}}{{article.img}}/articles/s.jpg">
-                                <img [src]="imgPath + article.img + '/articles/xs.jpg'" [alt]="article.imgTitle" [title]="article.imgTitle" style="max-width: 100%">
+                                <img [src]="imgPath + article.img + '/articles/xs.jpg'" [alt]="article.imgTitle || article.title" [title]="article.imgTitle" [attr.loading]="i < 2 ? 'eager' : 'lazy'" decoding="async" style="max-width: 100%">
                             </picture>
                             <div *ngIf="article.displayNewArticleBadge" class="newLabel">
                                 Nouveau

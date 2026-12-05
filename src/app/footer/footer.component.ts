@@ -1,23 +1,25 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { LinkComponentComponent } from '../shared/component/link-component/link-component.component';
-import { MatButtonModule } from '@angular/material/button';
+import { LogoComponent } from '../shared/component/logo/logo.component';
 
 @Component({
     selector: 'app-footer',
     templateUrl: './footer.component.html',
     styleUrls: ['./footer.component.scss'],
     standalone: true,
-    imports: [MatButtonModule, LinkComponentComponent]
+    imports: [LinkComponentComponent, LogoComponent]
 })
-export class FooterComponent implements OnInit {
+export class FooterComponent {
 
-  constructor() { }
+  readonly currentYear = new Date().getFullYear();
 
-  ngOnInit() {
-  }
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
 
   scrollToTop() {
-    window.scrollTo(0, 0);
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo(0, 0);
+    }
   }
 
 }

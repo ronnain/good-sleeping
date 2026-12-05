@@ -1,7 +1,8 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Renderer2, Inject, Injectable, PLATFORM_ID, Optional, InjectionToken, RendererFactory2 } from '@angular/core';
+import { Renderer2, Inject, Injectable, PLATFORM_ID, RendererFactory2 } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
-import { HOST_ID } from '../../host';
+import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -15,9 +16,9 @@ export class HeaderService {
     private titleService:Title,
     private metaService:Meta,
     private rendererFactory: RendererFactory2,
+    private router: Router,
     @Inject(DOCUMENT) private _document,
-    @Inject(PLATFORM_ID) platformId: Object,
-    @Optional() @Inject(HOST_ID) private host: InjectionToken<string>
+    @Inject(PLATFORM_ID) platformId: Object
     ) {
       this.renderer2 = this.rendererFactory.createRenderer(null, null);
       this.isBrowser = isPlatformBrowser(platformId);
@@ -27,6 +28,7 @@ export class HeaderService {
   handleTitleAndMeta(title: string, metaDesc: string) {
       this.setTitle(title);
       this.handleMeta(metaDesc);
+      this.setCanonical();
       this.removeStructuredData();
       this.removeOpenGraphMeta();
   }
@@ -41,6 +43,20 @@ export class HeaderService {
     } else {
       this.metaService.addTag({ name:'description', content: metaDesc });
     }
+  }
+
+  /** Une URL canonique absolue, sans paramètres ni ancre, pour éviter le contenu dupliqué. */
+  private setCanonical() {
+    const path = this.router.url.split(/[?#]/)[0] || '/';
+    const href = environment.siteUrl + path;
+
+    let link: HTMLLinkElement | null = this._document.head.querySelector("link[rel='canonical']");
+    if (!link) {
+      link = this.renderer2.createElement('link');
+      this.renderer2.setAttribute(link, 'rel', 'canonical');
+      this.renderer2.appendChild(this._document.head, link);
+    }
+    this.renderer2.setAttribute(link, 'href', href);
   }
 
   private removeStructuredData() {
@@ -62,15 +78,15 @@ export class HeaderService {
     this.metaService.removeTag("property='og:site_name'");
   }
 
-  createOpenGraphMeta(title: string, desciption: string, imgPath: string) {
-    const pageUrl = this.isBrowser ? window.location.href : '' + this.host;
+  createOpenGraphMeta(title: string, desciption: string, imgPath: string, type: 'article' | 'website' = 'article') {
+    const pageUrl = environment.siteUrl + (this.router.url.split(/[?#]/)[0] || '/');
 
     this.metaService.addTags([
       {
         property:'og:title', content: title
       },
       {
-        property:'og:type', content: 'article'
+        property:'og:type', content: type
       },
       {
         property:'og:image', content: imgPath, itemprop: "image"

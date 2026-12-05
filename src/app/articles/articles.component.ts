@@ -7,7 +7,7 @@ import { isPlatformBrowser, NgIf, NgFor, NgClass, DatePipe } from '@angular/comm
 import { articleAnimation } from '../shared/animations/articles.animation';
 import { CATEGORIES } from '../modeles/categories-list.type';
 import { CategoriesService } from '../shared/services/categories.service';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Categories } from '../modeles/categories.dto';
 import { CategoryNameEnum } from '../modeles/category.type';
 import { ArticlesFromCategoryPipe } from './articles-from-category.pipe';
@@ -63,7 +63,8 @@ export default class ArticlesComponent implements OnInit, Page {
     public headerService: HeaderService,
     @Inject(PLATFORM_ID) platformId: Object,
     private categoriesService: CategoriesService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
     ) {
       this.isBrowser = isPlatformBrowser(platformId);
     }
@@ -76,6 +77,9 @@ export default class ArticlesComponent implements OnInit, Page {
     }
     if(this.isBrowser){
       this.bigScreen = screen.width >= this.bigScreenLimit;
+    }
+    if (!this.isDisplayOnArticlePage) {
+      this.selectCategoryFromUrl();
     }
     this.getArticles();
     this.articlesService.loadFromArticles = true;
@@ -140,6 +144,22 @@ export default class ArticlesComponent implements OnInit, Page {
 
   onMoreArticles() {
     this.router.navigateByUrl('/articles');
+  }
+
+  /**
+   * `/articles?categorie=quizz` présélectionne une catégorie
+   * (liens « Tests du sommeil » et « Par où commencer ? »).
+   */
+  private selectCategoryFromUrl() {
+    this.route.queryParamMap.subscribe(params => {
+      const requested = params.get('categorie');
+      const index = this.categories.findIndex(category => category.categoryName === requested);
+      if (requested && index !== -1) {
+        this.categoriesService.setSelectedCategory(this.categories[index].categoryName);
+        this.categorySelected = index;
+        this.categories.forEach((category, i) => category.active = i === index);
+      }
+    });
   }
 
   private getCurrentCategorieSelected() {

@@ -1,37 +1,75 @@
-.whiteSmoke {
-  background-color: var(--footer-background-color);
+:host {
+  display: block;
 }
 
-.whiteSmokeBold {
-  background-color: var(--footer-bold-color);
+.sp-footer {
+  background: var(--sp-nuit);
+  color: var(--sp-brume-light);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-.inline {
-  display: inline-block;
+.sp-footer__inner {
+  padding-top: 56px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 48px;
 }
 
-.center {
-  text-align: center;
+.sp-footer__about {
+  flex: 2 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+
+  p { margin: 0; }
 }
 
-.topSpace {
-  margin-top: 2rem;
+.sp-footer__logo {
+  color: var(--sp-on-nuit);
+  font-size: 17px;
+  margin-bottom: 4px;
 }
 
-.linkText li {
-  padding-top: 5px;
-  padding-bottom: 5px;
-  cursor: pointer;
+.sp-footer__disclaimer {
+  font-size: 14px;
+  color: var(--sp-brume);
+  padding-left: 14px;
+  border-left: 2px solid var(--sp-lune);
 }
 
-.smallTitle {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.2;
+.sp-footer__nav {
+  flex: 1 1 180px;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 }
 
-
-footer a {
-  color: inherit;
+/* alink est en ViewEncapsulation.None : ses <a>/<span> n'ont pas l'attribut de ce composant. */
+:host ::ng-deep .sp-footer__nav a,
+:host ::ng-deep .sp-footer__nav span.linkSpan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--sp-brume-light);
   text-decoration: none;
+  cursor: pointer;
+
+  &:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.sp-footer__copyright {
+  flex: 1 1 100%;
+  border-top: 1px solid var(--sp-nuit-line);
+  padding-top: 20px;
+  font-size: 14px;
 }

@@ -1,13 +1,582 @@
+/* ViewEncapsulation.None : tout est préfixé par .article-page. */
+
+.article-page {
+    background: #fff;
+    color: var(--sp-text);
+}
+
+/* ---------- Fil d'Ariane ---------- */
+.article-page .article-breadcrumb {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 32px;
+    font-size: 14px;
+    color: var(--sp-gris);
+    min-width: 0;
+}
+
+.article-page .article-breadcrumb a {
+    color: var(--sp-indigo);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.article-page .article-breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.article-page .article-breadcrumb__current {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* ---------- Mise en page ---------- */
+.article-page .article-layout {
+    display: flex;
+    gap: 56px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 0 80px;
+}
+
+.article-page .article-aside {
+    flex: 0 0 260px;
+    align-self: stretch;
+    margin-top: 150px; /* démarre sous le titre de l'article */
+}
+
+.article-page .article-aside__sticky {
+    position: sticky;
+    top: calc(var(--sp-header-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.article-page .article-main {
+    flex: 0 1 680px;
+    min-width: 0;
+    max-width: 680px;
+}
+
+/* ---------- Sommaire ---------- */
+.article-page .article-toc,
+.article-page .article-toc-mobile {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.article-page .article-toc__title {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sp-gris);
+}
+
+.article-page .article-toc ol,
+.article-page .article-toc-mobile ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Sommaire long : il défile seul, l'encart guide reste visible dessous. */
+.article-page .article-toc ol {
+    max-height: calc(100vh - var(--sp-header-height) - 280px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.article-page .article-toc a {
+    display: block;
+    padding: 6px 0 6px 12px;
+    border-left: 2px solid var(--sp-line-soft);
+    color: var(--sp-text-2);
+    text-decoration: none;
+}
+
+.article-page .article-toc a:hover {
+    color: var(--sp-indigo);
+}
+
+.article-page .article-toc a.is-active {
+    color: var(--sp-indigo);
+    font-weight: 600;
+    border-left-color: var(--sp-indigo);
+}
+
+.article-page .article-toc__sub a {
+    padding-left: 24px;
+    font-size: 13px;
+}
+
+.article-page .article-toc-mobile {
+    display: none;
+    margin: 8px 0 24px;
+    border: 1px solid var(--sp-line);
+    background: var(--sp-aube);
+    border-radius: 14px;
+}
+
+.article-page .article-toc-mobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sp-nuit);
+    cursor: pointer;
+    list-style: none;
+}
+
+.article-page .article-toc-mobile summary::-webkit-details-marker {
+    display: none;
+}
+
+.article-page .article-toc-mobile[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.article-page .article-toc-mobile ol {
+    padding: 0 16px 12px;
+}
+
+.article-page .article-toc-mobile a {
+    display: block;
+    padding: 10px 0;
+    border-top: 1px solid var(--sp-line-soft);
+    color: var(--sp-text-2);
+    text-decoration: none;
+}
+
+.article-page .article-toc-mobile .article-toc__sub a {
+    padding-left: 14px;
+}
+
+/* ---------- Encart guide (colonne) ---------- */
+.article-page .guide-card {
+    background: var(--sp-nuit);
+    color: var(--sp-on-nuit);
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: var(--font-ui);
+}
+
+.article-page .guide-card__title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.article-page .guide-card__text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--sp-brume-light);
+}
+
+.article-page .guide-card__btn {
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* ---------- Colonne de lecture ---------- */
+.article-page .article-read {
+    font-family: var(--font-read);
+    font-size: 19px;
+    line-height: 1.7;
+    color: #23283D;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.article-page .article-read p {
+    margin: 0 0 24px;
+}
+
+.article-page .article-read h1 {
+    font-family: var(--font-ui);
+    font-size: 48px;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--sp-nuit);
+    padding: 16px 0 0;
+    margin: 0 0 20px;
+}
+
+.article-page .article-read h2 {
+    font-family: var(--font-ui);
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--sp-nuit);
+    margin: 48px 0 16px;
+    scroll-margin-top: calc(var(--sp-header-height) + 24px);
+}
+
+.article-page .article-read h3 {
+    font-family: var(--font-ui);
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--sp-nuit);
+    margin: 36px 0 12px;
+    scroll-margin-top: calc(var(--sp-header-height) + 24px);
+}
+
+.article-page .article-read h4 {
+    font-family: var(--font-ui);
+    font-size: 19px;
+    color: var(--sp-nuit);
+    margin: 28px 0 10px;
+}
+
+.article-page .article-read a {
+    color: var(--sp-indigo);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.article-page .article-read a:hover {
+    color: var(--sp-indigo-dark);
+}
+
+.article-page .article-read img {
+    border-radius: 16px;
+    height: auto;
+}
+
+.article-page .article-read ul,
+.article-page .article-read ol {
+    padding-left: 24px;
+    margin: 0 0 24px;
+}
+
+.article-page .article-read li {
+    margin-bottom: 8px;
+}
+
+.article-page .article-read blockquote,
+.article-page .article-read .citation {
+    margin: 32px 0;
+    padding: 20px 24px;
+    background: #F3F4FB;
+    border-left: 3px solid var(--sp-indigo);
+    border-radius: 0 16px 16px 0;
+    font-style: italic;
+    text-align: left;
+}
+
+.article-page .article-read table {
+    width: 100%;
+    margin: 0 0 24px;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    border-collapse: collapse;
+}
+
+.article-page .article-read th,
+.article-page .article-read td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--sp-line);
+}
+
+/* ---------- Signature ---------- */
+.article-page .article-byline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 32px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.article-page .article-byline__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.article-page .article-byline__name {
+    font-weight: 600;
+    color: var(--sp-text);
+}
+
+.article-page .article-byline__meta {
+    color: var(--sp-gris);
+}
+
+.article-page .article-avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--sp-nuit);
+    color: var(--sp-lune);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+}
+
+.article-page .article-avatar--big {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+    font-size: 17px;
+}
+
+/* ---------- Encart guide (milieu d'article) ---------- */
+.article-page .guide-inline {
+    margin: 40px 0;
+    padding: 28px;
+    border: 1.5px solid var(--sp-line);
+    border-radius: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    font-family: var(--font-ui);
+}
+
+.article-page .guide-inline__text {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.article-page .guide-inline__title {
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.3;
+    color: var(--sp-nuit);
+}
+
+.article-page .guide-inline__desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--sp-gris);
+}
+
+.article-page .article-read .guide-inline a.sp-btn {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ---------- Après l'article ---------- */
+.article-page .article-after {
+    margin-top: 24px;
+}
+
+.article-page .author-box {
+    margin: 32px 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--sp-line-soft);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    font-family: var(--font-ui);
+}
+
+.article-page .author-box__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--sp-gris);
+}
+
+.article-page .author-box__name {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--sp-text);
+}
+
+.article-page .author-box__disclaimer {
+    font-size: 14px;
+    font-style: italic;
+}
+
+.article-page .article-after .divMailRetrieve {
+    border-radius: 24px;
+    border: 1px solid var(--sp-line);
+    box-shadow: none;
+    background: var(--sp-aube);
+}
+
+/* ---------- À lire aussi ---------- */
+.article-page .read-more {
+    background: var(--sp-aube);
+    padding: 64px 0 80px;
+}
+
+.article-page .read-more__title {
+    margin: 0 0 8px;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+}
+
+.article-page .read-more .articles-page .section-background,
+.article-page .read-more .articles-page .section-categories {
+    display: none;
+}
+
+.article-page .read-more .articlesList {
+    margin-top: 16px;
+    padding: 0;
+}
+
+.article-page .read-more .list-group-item {
+    background: #fff;
+    border: 1px solid var(--sp-line);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.article-page .read-more .articles-title {
+    font-family: var(--font-ui);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--sp-text);
+    text-decoration: none;
+}
+
+.article-page .read-more .articles-title:hover {
+    color: var(--sp-indigo);
+}
+
+.article-page .read-more .articlesList img {
+    border-radius: 12px;
+}
+
+/* ---------- Barre « guide gratuit » (mobile) ---------- */
+.article-page .guide-bar {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .article-page .article-aside {
+        display: none;
+    }
+
+    .article-page .article-main {
+        flex-basis: 100%;
+        margin: 0 auto;
+    }
+
+    .article-page .article-toc-mobile {
+        display: block;
+    }
+}
+
+@media (max-width: 767px) {
+    .article-page .article-breadcrumb {
+        padding-top: 20px;
+    }
+
+    .article-page .article-layout {
+        padding: 8px 0 40px;
+    }
+
+    .article-page .article-read {
+        font-size: 18px;
+    }
+
+    .article-page .article-read h1 {
+        font-size: 30px;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        padding-top: 8px;
+        margin-bottom: 14px;
+    }
+
+    .article-page .article-read h2 {
+        font-size: 24px;
+        margin-top: 36px;
+    }
+
+    .article-page .article-read h3 {
+        font-size: 20px;
+    }
+
+    .article-page .article-byline {
+        margin-bottom: 20px;
+    }
+
+    .article-page .guide-inline {
+        padding: 22px;
+    }
+
+    .article-page .guide-inline .sp-btn {
+        width: 100%;
+    }
+
+    .article-page .read-more {
+        padding: 40px 0 48px;
+    }
+
+    .article-page .guide-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 10px 10px 18px;
+        border-radius: 18px;
+        background: var(--sp-nuit);
+        color: var(--sp-on-nuit);
+        font-family: var(--font-ui);
+        box-shadow: 0 12px 32px rgba(14, 19, 48, 0.3);
+    }
+
+    .article-page .guide-bar__text {
+        flex: 1;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .article-page .guide-bar__btn {
+        border-radius: 12px;
+        font-size: 14px;
+        padding: 12px 16px;
+    }
+
+    /* Laisse de la place à la barre fixe en bas de page. */
+    body:has(.article-page .guide-bar) app-footer {
+        padding-bottom: 88px;
+        background: var(--sp-nuit);
+    }
+}
+
+/* ---------- Classes historiques utilisées dans le HTML des articles ---------- */
 .imgBook{
     max-width: 50%;
-}
-
-footer{
-    margin-bottom: 1rem;
-}
-
-.articles{
-    margin-bottom: 2rem;
 }
 
 .horizontalLine {

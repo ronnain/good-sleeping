@@ -4,35 +4,117 @@
     h1, h2, h3
     Pour faire une citation utiliser la classe "citation"
 -->
-<div class="container article">
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb olBreadcrumb">
-          <li class="breadcrumb-item"><a href="https://sommeilprofond.fr/articles">Articles</a></li>
-          <li class="breadcrumb-item active breadcrumb-articleTitle" aria-current="page">{{article ? article.title : ''}}</li>
-        </ol>
+<div class="article-page">
+  <div class="sp-wrap">
+    <nav class="article-breadcrumb" aria-label="Fil d'Ariane">
+      <a href="https://sommeilprofond.fr/articles">Articles</a>
+      <span aria-hidden="true">/</span>
+      <span class="article-breadcrumb__current" aria-current="page">{{ article ? article.title : '' }}</span>
     </nav>
-    <div class="col- " id="articleContent" [innerHtml]="articleContent | safeHtml"></div>
 
-    <mat-progress-bar mode="query" *ngIf="loading" class="verticalSpace"></mat-progress-bar>
+    <div class="article-layout">
+      <!-- Colonne latérale (desktop) : sommaire + guide -->
+      <aside class="article-aside">
+        <div class="article-aside__sticky">
+          <nav class="article-toc" aria-label="Sommaire" *ngIf="prepared.toc.length > 1">
+            <span class="article-toc__title">Sommaire</span>
+            <ol>
+              <li *ngFor="let item of prepared.toc" [class.article-toc__sub]="item.level === 3">
+                <a [attr.href]="articlePath + '#' + item.id"
+                   [class.is-active]="item.id === activeHeadingId"
+                   [attr.aria-current]="item.id === activeHeadingId ? 'location' : null"
+                   (click)="scrollToHeading($event, item.id)"
+                   [innerHTML]="item.html"></a>
+              </li>
+            </ol>
+          </nav>
 
-    <div *ngIf="failSave" class="alert alert-danger verticalSpace" role="alert">
-        <p>Une erreur s'est produite, veuillez ré-essayer plus tard.</p>
+          <div class="guide-card">
+            <span class="guide-card__title">Le Guide du Bon Dormeur, gratuit</span>
+            <span class="guide-card__text">Le planning complet pour mieux dormir.</span>
+            <a class="sp-btn sp-btn--lune guide-card__btn" routerLink="/bonus">Je le veux</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="article-main">
+        <article class="article article-read" id="articleContent">
+          <div class="article-read__head" *ngIf="prepared.head" [innerHtml]="prepared.head | safeHtml"></div>
+
+          <div class="article-byline" *ngIf="article && articleRetrieve">
+            <div class="article-avatar" aria-hidden="true">{{ isRomainAuthor ? 'RG' : authorName.charAt(0) }}</div>
+            <div class="article-byline__text">
+              <span class="article-byline__name">{{ authorName }}</span>
+              <span class="article-byline__meta">
+                <ng-container *ngIf="updatedDate as date">Mis à jour le {{ date | date: 'dd/MM/yyyy' }} · </ng-container>{{ prepared.readingMinutes }} min de lecture
+              </span>
+            </div>
+          </div>
+
+          <!-- Sommaire repliable (mobile) -->
+          <details class="article-toc-mobile" *ngIf="prepared.toc.length > 1">
+            <summary>
+              <span>Sommaire · {{ prepared.toc.length }} parties</span>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </summary>
+            <ol>
+              <li *ngFor="let item of prepared.toc" [class.article-toc__sub]="item.level === 3">
+                <a [attr.href]="articlePath + '#' + item.id" (click)="scrollToHeading($event, item.id)" [innerHTML]="item.html"></a>
+              </li>
+            </ol>
+          </details>
+
+          <div [innerHtml]="prepared.bodyStart | safeHtml"></div>
+
+          <aside class="guide-inline" *ngIf="prepared.bodyEnd" aria-label="Guide gratuit">
+            <div class="guide-inline__text">
+              <span class="guide-inline__title">Tu veux enfin des nuits qui réparent&nbsp;?</span>
+              <span class="guide-inline__desc">Reçois gratuitement le Guide du Bon Dormeur et son planning à suivre.</span>
+            </div>
+            <a class="sp-btn sp-btn--indigo" routerLink="/bonus">Recevoir le guide</a>
+          </aside>
+
+          <div *ngIf="prepared.bodyEnd" [innerHtml]="prepared.bodyEnd | safeHtml"></div>
+        </article>
+
+        <mat-progress-bar mode="query" *ngIf="loading" class="verticalSpace"></mat-progress-bar>
+
+        <div *ngIf="failSave" class="alert alert-danger verticalSpace" role="alert">
+            <p>Une erreur s'est produite, veuillez ré-essayer plus tard.</p>
+        </div>
+
+        <div class="article-after">
+          <social-network-share-buttons
+            [articleImg]="sharedArticleImg">
+          </social-network-share-buttons>
+
+          <div class="author-box" *ngIf="article && articleRetrieve">
+            <div class="article-avatar article-avatar--big" aria-hidden="true">{{ isRomainAuthor ? 'RG' : authorName.charAt(0) }}</div>
+            <div class="author-box__text">
+              <span class="author-box__name">{{ authorName }}</span>
+              <span *ngIf="isRomainAuthor">Ex-insomniaque pendant près de 20 ans, passionné par la recherche sur le sommeil. <a routerLink="/a-propos">Mon histoire</a></span>
+              <span class="author-box__disclaimer">Ces conseils ne remplacent pas l'avis d'un médecin.</span>
+            </div>
+          </div>
+
+          <app-retrieve-mail></app-retrieve-mail>
+
+          <app-comment *ngIf="article && article.id" [articleId]="article.id"></app-comment>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <social-network-share-buttons
-      [articleImg]="sharedArticleImg">
-    </social-network-share-buttons>
-
-    <div *ngIf="article && article.dateModified && articleRetrieve">
-        <footer class="blockquote-footer">Ecrit le {{ article.dateModified | date: 'dd/MM/yyyy'}} par <cite>{{article.author}}</cite></footer>
+  <section class="read-more" *ngIf="article && article.categories">
+    <div class="sp-wrap">
+      <h2 class="read-more__title">À lire aussi</h2>
+      <app-articles *ngIf="article" [currentArticleName]="article.articleName" [hideDescription]="true" (loadArticleEvent)="onLoadArticle($event)"></app-articles>
     </div>
+  </section>
 
-    <app-retrieve-mail></app-retrieve-mail>
-
-    <app-comment *ngIf="article && article.id" [articleId]="article.id"></app-comment>
-
-    <div class="articles" *ngIf="article && article.categories">
-        <h2 class="titleBottomLine">A lire aussi  :</h2>
-        <app-articles *ngIf="article" [currentArticleName]="article.articleName" [hideDescription]="true" (loadArticleEvent)="onLoadArticle($event)"></app-articles>
-    </div>
+  <!-- Barre fixe « guide gratuit » (mobile) -->
+  <div class="guide-bar">
+    <span class="guide-bar__text">Le guide gratuit pour mieux dormir</span>
+    <a class="sp-btn sp-btn--lune guide-bar__btn" routerLink="/bonus">Je le veux</a>
+  </div>
 </div>

@@ -24,6 +24,9 @@ export class LinkComponentComponent implements OnInit {
   @Input()
   linkContent: string;
 
+  @Input()
+  queryParams: Record<string, string> | null = null;
+
   @Output()
   activeLink: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -62,7 +65,7 @@ export class LinkComponentComponent implements OnInit {
       const currentRouteConfig = this.getRouteConfig(event.url);
 
       this.isSpanTag = currentRouteConfig.authorized.indexOf(this.linkCategory) === -1;
-      this.isActiveLink = ('/' + this.routerPath) === event.url;
+      this.isActiveLink = this.router.createUrlTree([this.routerPath], { queryParams: this.queryParams ?? undefined }).toString() === event.urlAfterRedirects;
       this.activeLink.next(this.isActiveLink);
       this.activeClass = this.isActiveLink? 'activeLink' : '';
     });
@@ -79,7 +82,7 @@ export class LinkComponentComponent implements OnInit {
   }
 
   onGoToPath(): void {
-    this.router.navigate([this.routerPath]);
+    this.router.navigate([this.routerPath], { queryParams: this.queryParams ?? undefined });
   }
 
 }

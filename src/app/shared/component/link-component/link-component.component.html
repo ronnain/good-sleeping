@@ -1,6 +1,7 @@
 <a
   *ngIf="!isSpanTag"
   [routerLink]="routerPath"
+  [queryParams]="queryParams"
   [ngClass]="[linkClass, activeClass]"
   [innerHtml]="linkContent"
   >

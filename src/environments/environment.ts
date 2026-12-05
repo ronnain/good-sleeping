@@ -5,6 +5,7 @@
 export const environment = {
   production: false,
   GA_TRACKING_ID: null,
+  siteUrl: 'http://localhost:4200',
   serverConfig : {
     serverURL : "http://localhost:80/sleeping-bs/handleRequest.php",
     articlesPath: "http://localhost:80/sleeping-bs/articles/",
