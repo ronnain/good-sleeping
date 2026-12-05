@@ -19,6 +19,7 @@ export default class HomeComponent implements OnInit, Page {
   title = "Le blog pour retrouver un sommeil réparateur et être en pleine forme"
   metaDesc = "Ton guide du sommeil pour être en pleine forme. Dans chaque publication, je t'apprends à bien dormir et je réponds à toutes tes questions.";
   imgFeatherPath = environment.serverConfig.imgPath+"fond_plume.png";
+  shareImg = environment.siteUrl + "/assets/img/homeBanniere/xl.jpg";
 
   constructor(
     public headerService: HeaderService
@@ -26,5 +27,6 @@ export default class HomeComponent implements OnInit, Page {
 
   ngOnInit() {
     this.headerService.handleTitleAndMeta(this.title, this.metaDesc);
+    this.headerService.createOpenGraphMeta(this.title, this.metaDesc, this.shareImg, 'website');
   }
 }

@@ -11,6 +11,8 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class FooterComponent implements OnInit {
 
+  readonly currentYear = new Date().getFullYear();
+
   constructor() { }
 
   ngOnInit() {

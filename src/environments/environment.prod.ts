@@ -1,6 +1,7 @@
 export const environment = {
   production: true,
   GA_TRACKING_ID: 'G-Z7E5RVJDW4',
+  siteUrl: 'https://sommeilprofond.fr',
   serverConfig : {
     serverURL : "https://sommeilprofond.fr/sleeping-bs/handleRequest.php",
     articlesPath: "https://sommeilprofond.fr/sleeping-bs/articles/",
