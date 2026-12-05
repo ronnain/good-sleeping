@@ -1,7 +1,7 @@
-<div class="container divMailRetrieve" [@opacityAnimation]="step" *ngIf="!(mailService.$isMailSotred | async) || !(mailService.$isProblemSotred | async)">
+<div [ngClass]="variant === 'hero' ? 'retrieve-hero' : 'container divMailRetrieve'" [@opacityAnimation]="step" [@.disabled]="variant === 'hero'" *ngIf="!(mailService.$isMailSotred | async) || !(mailService.$isProblemSotred | async)">
     <div class="row" *ngIf="!(mailService.$isMailSotred | async) else problem">
         <div class="col">
-            <div>
+            <div *ngIf="variant !== 'hero'">
                 <p class="bigSize marginTop"><strong>Gratuit : Guide du Bon Dormeur</strong></p>
                 <ul>
                     <li><p>
@@ -15,13 +15,13 @@
                 </ul>
                 <p>Pour le <strong>télécharger gratuitement</strong>, renseigne ton prénom et ton mail ci-dessous.</p>
             </div>
-            <app-email-form [fromComponent]="'RetrieveMail'" (mailStoredSuccess)="onMailStored($event)"></app-email-form>
+            <app-email-form [fromComponent]="'RetrieveMail'" [variant]="variant" (mailStoredSuccess)="onMailStored($event)"></app-email-form>
         </div>
     </div>
 </div>
 
 <ng-template #problem>
-    <div class="row">
+    <div class="row" [class.retrieve-hero__problem]="variant === 'hero'">
         <div class="col">
             <app-problem-form (problemStored)="onProblemStored($event)"></app-problem-form>
         </div>

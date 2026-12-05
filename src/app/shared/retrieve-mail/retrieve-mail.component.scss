@@ -8,3 +8,23 @@
 .bigSize {
     font-size: 1.5rem;
 }
+
+.retrieve-hero {
+    position: relative;
+}
+
+.retrieve-hero__problem {
+    margin: 0;
+    background: #fff;
+    color: var(--sp-text);
+    border-radius: 18px;
+    padding: 20px 8px 4px;
+}
+
+.retrieve-hero > .row {
+    margin: 0;
+}
+
+.retrieve-hero > .row > .col {
+    padding: 0;
+}

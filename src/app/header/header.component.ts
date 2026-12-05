@@ -1,44 +1,62 @@
-import { Component, OnInit, HostListener, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser, NgIf, NgClass } from '@angular/common';
-import { ThemeColorService } from '../shared/services/theme-color.service';
+import { Component, DestroyRef, HostListener, inject } from '@angular/core';
+import { DOCUMENT, NgIf } from '@angular/common';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs/operators';
 import { LinkComponentComponent } from '../shared/component/link-component/link-component.component';
-import { RouterLink } from '@angular/router';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { MatButtonModule } from '@angular/material/button';
-import { MatMenuModule } from '@angular/material/menu';
+import { LogoComponent } from '../shared/component/logo/logo.component';
 
+/**
+ * En-tête du site.
+ * Le passage desktop / mobile se fait uniquement en CSS : le rendu serveur
+ * envoie donc un menu mobile fermé, sans dépendre de `window` ou `screen`.
+ */
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
     standalone: true,
-    imports: [RouterLink, NgIf, MatSlideToggleModule, MatButtonModule, MatMenuModule, NgClass, LinkComponentComponent]
+    imports: [RouterLink, NgIf, LinkComponentComponent, LogoComponent]
 })
-export class HeaderComponent implements OnInit {
-  isBrowser: boolean;
+export class HeaderComponent {
+  private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
 
-  bigScreen: boolean;
-  bigScreenLimit = 768;
+  /**
+   * Fond nuit sur l'accueil (le hero continue l'en-tête), fond clair ailleurs.
+   * Valeur initiale lue sur l'URL du document : au démarrage, `router.url` vaut
+   * encore « / » et ferait clignoter l'en-tête sombre sur les autres pages.
+   */
+  isDark = this.isHome(this.document.location?.pathname ?? this.router.url);
+  menuOpen = false;
 
-  isBonusTabActive:boolean = false;
-  isArticlesTabActive:boolean = false;
-  isAProposTabActive:boolean = false;
-  isContactTabActive:boolean = false;
+  readonly testsQueryParams = { categorie: 'quizz' };
 
-  constructor(
-    @Inject(PLATFORM_ID) platformId: Object) {
-    this.isBrowser = isPlatformBrowser(platformId);
-   }
-
-  ngOnInit() {
-    if(this.isBrowser){
-      this.bigScreen = screen.width >= this.bigScreenLimit;
-    }
+  constructor() {
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      takeUntilDestroyed(inject(DestroyRef))
+    ).subscribe(event => {
+      this.isDark = this.isHome(event.urlAfterRedirects);
+      this.menuOpen = false;
+    });
   }
 
-  @HostListener('window:resize', ['$event'])
-    displaySize(event) {
-     this.bigScreen = screen.width > this.bigScreenLimit;
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
   }
 
+  closeMenu() {
+    this.menuOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeMenu();
+  }
+
+  private isHome(url: string): boolean {
+    const path = (url || '/').split(/[?#]/)[0];
+    return path === '/' || path === '';
+  }
 }

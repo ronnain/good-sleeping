@@ -2,14 +2,88 @@
 
 @include mat.core();
 
-$my-primary: mat.define-palette(mat.$indigo-palette, 500);
-$my-accent: mat.define-palette(mat.$pink-palette);
+// Charte « Nuit / Indigo / Lune » : l'indigo #2A3394 porte les boutons et les liens,
+// la lune #F3C969 sert d'accent (CTA sur fond nuit).
+$sp-indigo-palette: (
+  50: #ECEEFF,
+  100: #CDD1F5,
+  200: #A9AFEB,
+  300: #848CDF,
+  400: #5961C4,
+  500: #2A3394,
+  600: #252E87,
+  700: #1F2777,
+  800: #182066,
+  900: #0E1330,
+  A100: #AEB6FF,
+  A200: #8C96FF,
+  A400: #5B66F5,
+  A700: #3B46C4,
+  contrast: (
+    50: #161A2E,
+    100: #161A2E,
+    200: #161A2E,
+    300: #161A2E,
+    400: #ffffff,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #161A2E,
+    A200: #161A2E,
+    A400: #ffffff,
+    A700: #ffffff,
+  )
+);
+
+$sp-lune-palette: (
+  50: #FEF9EC,
+  100: #FCEFCC,
+  200: #F9E3A8,
+  300: #F6D684,
+  400: #F4CF76,
+  500: #F3C969,
+  600: #E5B44A,
+  700: #C99A30,
+  800: #A57C1E,
+  900: #7A5A00,
+  A100: #FFF4D6,
+  A200: #FFE7A6,
+  A400: #FFD86B,
+  A700: #F3C969,
+  contrast: (
+    50: #0E1330,
+    100: #0E1330,
+    200: #0E1330,
+    300: #0E1330,
+    400: #0E1330,
+    500: #0E1330,
+    600: #0E1330,
+    700: #0E1330,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #0E1330,
+    A200: #0E1330,
+    A400: #0E1330,
+    A700: #0E1330,
+  )
+);
+
+$my-primary: mat.define-palette($sp-indigo-palette, 500);
+$my-accent: mat.define-palette($sp-lune-palette, 500);
+
+$my-typography: mat.define-typography-config(
+  $font-family: 'Sora, system-ui, sans-serif',
+);
 
 $my-theme: mat.define-light-theme((
- color: (
-   primary: $my-primary,
-   accent: $my-accent,
- )
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+  ),
+  typography: $my-typography,
+  density: 0,
 ));
 
 @include mat.all-component-themes($my-theme);

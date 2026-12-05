@@ -1,72 +1,151 @@
-<div class="center" aria-label="Plume blanche légère">
-  <div class="container article home center">
-    <div class="row">
-      <div class="col-12 ">
+<!-- Hero : prolonge l'en-tête sombre de l'accueil -->
+<section class="hero" aria-labelledby="home-title">
+  <svg class="hero__stars" aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+    <circle cx="120" cy="180" r="1.6" fill="#AEB6FF" opacity=".7"></circle>
+    <circle cx="680" cy="110" r="1.2" fill="#fff" opacity=".6"></circle>
+    <circle cx="1320" cy="140" r="1.8" fill="#AEB6FF" opacity=".7"></circle>
+    <circle cx="980" cy="620" r="1.4" fill="#AEB6FF" opacity=".5"></circle>
+    <circle cx="300" cy="640" r="1.2" fill="#fff" opacity=".5"></circle>
+    <circle cx="1200" cy="420" r="1" fill="#F3C969" opacity=".8"></circle>
+    <circle cx="560" cy="460" r="1.2" fill="#AEB6FF" opacity=".5"></circle>
+  </svg>
 
-        <h1>La fatigue te gâche la vie et t'empêche de montrer qui tu es réellement&nbsp;?</h1>
+  <div class="sp-wrap hero__inner">
+    <div class="hero__text">
+      <div class="hero__eyebrow">Le blog d'un ex-insomniaque</div>
+      <h1 id="home-title">La fatigue te gâche la vie et <span class="hero__accent">t'empêche de montrer qui tu es réellement&nbsp;?</span></h1>
+      <p class="hero__lead">Je suis <strong>Romain Geffrault</strong>. J'ai créé ce blog <strong>pour aider ceux qui veulent retrouver toute leur énergie</strong> à mieux dormir.</p>
+      <p class="hero__lead"><strong>Voici la méthodologie complète</strong> pour s'endormir facilement, ne plus se réveiller la nuit et se réveiller en pleine forme. Le tout, dans <strong>un guide gratuit</strong>, à télécharger immédiatement.</p>
 
-        <p>Je suis <strong>Romain Geffrault</strong>.</p>
-        <br/>
-        <p>J'ai créé ce blog <strong>pour aider ceux qui veulent retrouver toute leur énergie</strong> à mieux dormir.</p>
+      <div class="hero__form" id="guide">
+        <app-retrieve-mail variant="hero"></app-retrieve-mail>
+      </div>
+      <div class="hero__note">Gratuit · Le Guide du Bon Dormeur, envoyé par e-mail · Désinscription en 1 clic</div>
+    </div>
 
-        <picture>
-          <source  media="(min-width: 1200px)" srcset="assets/img/homeBanniere/xl.jpg">
-          <source  media="(min-width: 992px)" srcset="assets/img/homeBanniere/l.jpg">
-          <source  media="(min-width: 768px)" srcset="assets/img/homeBanniere/xm.jpg">
-          <source  media="(min-width: 576px)" srcset="assets/img/homeBanniere/m.jpg">
-          <img src="assets/img/homeBanniere/xs.jpg" alt="Bannière blog SommeilProfond.fr" title="Bannière blog SommeilProfond.fr" class="noMarginBottom fullWidth">
-        </picture>
-
-        <br/><br/>
-
-        <p><strong>Voici la méthodologie complète</strong> pour s'endormir facilement, ne plus se réveiller la nuit et se réveiller en pleine forme.</p>
-        <br/>
-        <p>Le tout, dans <strong>un guide gratuit</strong>, à télécharger immédiatement.</p>
-
-        <div class="divMailRetrieve leftAlign" animateThat>
-          <app-retrieve-mail></app-retrieve-mail>
+    <div class="hero__book-wrap" aria-hidden="true">
+      <div class="hero__book">
+        <app-logo [size]="64" color="#2A3394"></app-logo>
+        <div class="hero__book-body">
+          <div class="hero__book-kicker">Guide gratuit</div>
+          <div class="hero__book-title">Le Guide du Bon Dormeur</div>
+          <div class="hero__book-desc">Le planning pour s'endormir vite, ne plus se réveiller la nuit et se lever en forme.</div>
         </div>
-
-        <h2>Pourquoi suivre le guide du Bon Dormeur&nbsp;?</h2>
-        <p>Sur Internet, il y a plein de conseils pour mieux dormir, mais ils ne fonctionnent pas.</p>
-        <br/>
-        <p><strong>Le problème est que le sommeil dépend de beaucoup de facteurs.</strong></p>
-        <br/>
-        <p>Si tu ne fais pas attention à tous les facteurs qui influencent ton sommeil, tu ne dormiras pas bien.</p>
-        <br/>
-        <p>C'est pourquoi, je te propose  <strong>un guide avec un planning à suivre</strong>, qui concilie les meilleures habitudes et conseils pour bien dormir avec les principaux facteurs qui impactent ton sommeil.</p>
-
-        <br/>
-        <button animateThat sideAnimation="left" mat-button color="primary" class="btnBonus" routerLink="bonus"><p>Je veux être en pleine forme ⚡ !</p></button>
-
-        <h2>Pourquoi me suivre&nbsp;?</h2>
-        <p>Avec environ 20 ans d'insomnie à mon actif, je ne connais que trop bien les conséquences de celle-ci.</p>
-        <br/>
-        <p>C'est pourquoi, j'ai décidé de lutter contre les troubles du sommeil.</p>
-        <br/>
-        <p>J'ai fait énormément de recherche et je me suis pris de passion pour ce sujet.</p>
-        <br/>
-        <p>Après de nombreux efforts, j'ai enfin réussi à me guérir de l'insomnie.</p>
-        <br/>
-        <p>Je dors régulièrement des nuits de 8 h, sans me réveiller.</p>
-        <br/>
-        <p>Mais je dois faire très attention, si je ne respecte pas bien tous les facteurs qui influencent le sommeil, je ne dors pas bien.</p>
-        <br/>
-        <p>J'ai donc mis en place une routine, qui me permet de m'épanouir dans ma vie et de bien dormir.</p>
-        <br/>
-        <p>Et je souhaite que toi aussi, tu puisses t'épanouir pleinement dans ta vie en mettant en place des solutions pour bien dormir.</p>
-        <br/>
-        <p>C'est à travers ce blog que je te partage mes connaissances sur le sommeil et que je t'apprends à bien dormir.</p>
-        <br/>
-        <p>Une chose est sûre, toutes mes recherches et tous les spécialistes du sommeil sont unanimes.</p>
-        <br/>
-        <p><strong>Tout le monde peut retrouver un sommeil de qualité.</strong></p>
-
-        <br/>
-        <button animateThat sideAnimation="right" mat-button color="primary" class="btnBonus" routerLink="bonus"><p>Je veux bien dormir 🌕 !</p></button>
-
+        <div class="hero__book-author">Romain Geffrault</div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
+<div class="home-body">
+
+  <!-- Par où commencer ? -->
+  <section class="sp-wrap block block--first" aria-labelledby="start-title">
+    <div class="block__head">
+      <h2 id="start-title">Par où commencer&nbsp;?</h2>
+      <p>Choisis ce qui te ressemble, je t'oriente vers les bons articles.</p>
+    </div>
+    <div class="start-grid">
+      <a *ngFor="let tile of startTiles" class="start-tile" routerLink="/articles" [queryParams]="{ categorie: tile.category }">
+        <svg *ngIf="tile.icon === 'clock'" class="start-tile__icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <svg *ngIf="tile.icon === 'moon'" class="start-tile__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M15 3v3M13.5 4.5h3"></path></svg>
+        <svg *ngIf="tile.icon === 'battery'" class="start-tile__icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"></rect><path d="M21 11v2"></path><path d="M6 10v4"></path></svg>
+        <svg *ngIf="tile.icon === 'wave'" class="start-tile__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h3l2-5 4 10 2-5h7"></path></svg>
+        <span class="start-tile__label">{{ tile.label }}</span>
+        <span class="start-tile__more">{{ tile.categoryLabel }} →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Derniers articles -->
+  <section class="sp-wrap block" aria-labelledby="latest-title" *ngIf="latestArticles.length">
+    <div class="block__head block__head--row">
+      <h2 id="latest-title">Derniers articles</h2>
+      <a class="block__link" routerLink="/articles">Voir tous les articles<ng-container *ngIf="articlesCount"> ({{ articlesCount }})</ng-container> →</a>
+    </div>
+    <div class="latest">
+      <a class="post post--featured" *ngIf="latestArticles[0] as featured" [routerLink]="['/articles', featured.articleName]">
+        <picture class="post__media">
+          <source media="(min-width: 992px)" [attr.srcset]="imgPath + featured.img + '/articles/l.jpg'">
+          <source media="(min-width: 576px)" [attr.srcset]="imgPath + featured.img + '/articles/m.jpg'">
+          <img [src]="imgPath + featured.img + '/articles/s.jpg'" [alt]="featured.imgTitle || featured.title" loading="lazy" decoding="async">
+        </picture>
+        <div class="post__body">
+          <div class="post__meta">
+            <span class="sp-chip">{{ categoryLabel(featured) }}</span>
+            <span *ngIf="toDate(featured.datePublished) as date">{{ date | date: 'dd/MM/yyyy' }}</span>
+          </div>
+          <h3 class="post__title">{{ featured.title }}</h3>
+          <p class="post__desc">{{ featured.description }}</p>
+        </div>
+      </a>
+      <div class="latest__side">
+        <ng-container *ngFor="let article of latestArticles.slice(1)">
+          <a class="post" [routerLink]="['/articles', article.articleName]">
+            <div class="post__body">
+              <div class="post__meta">
+                <span class="sp-chip sp-chip--lune">{{ categoryLabel(article) }}</span>
+                <span *ngIf="toDate(article.datePublished) as date">{{ date | date: 'dd/MM/yyyy' }}</span>
+              </div>
+              <h3 class="post__title post__title--small">{{ article.title }}</h3>
+              <p class="post__desc post__desc--small">{{ article.description }}</p>
+            </div>
+          </a>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tests du sommeil -->
+  <section class="sp-wrap block" aria-labelledby="tests-title">
+    <div class="tests">
+      <div class="tests__intro">
+        <h2 id="tests-title">Teste ton sommeil</h2>
+        <p>Des questionnaires rapides pour mieux comprendre tes nuits.</p>
+      </div>
+      <div class="tests__grid">
+        <a *ngFor="let quiz of quizzes" class="tests__item" [routerLink]="quiz.path">
+          <span class="tests__title">{{ quiz.title }}</span>
+          <span class="tests__hint">{{ quiz.hint }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi suivre le guide -->
+  <section class="sp-wrap block" aria-labelledby="guide-title">
+    <div class="why-guide">
+      <h2 id="guide-title">Pourquoi suivre le guide du Bon Dormeur&nbsp;?</h2>
+      <div class="why-guide__text">
+        <p>Sur Internet, il y a plein de conseils pour mieux dormir, mais ils ne fonctionnent pas.</p>
+        <p><strong>Le problème est que le sommeil dépend de beaucoup de facteurs.</strong> Si tu ne fais pas attention à tous les facteurs qui influencent ton sommeil, tu ne dormiras pas bien.</p>
+        <p>C'est pourquoi, je te propose <strong>un guide avec un planning à suivre</strong>, qui concilie les meilleures habitudes et conseils pour bien dormir avec les principaux facteurs qui impactent ton sommeil.</p>
+        <a animateThat sideAnimation="left" class="sp-btn sp-btn--indigo sp-btn--big" routerLink="/bonus">Je veux être en pleine forme ⚡ !</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi me suivre -->
+  <section class="sp-wrap block block--last" aria-labelledby="me-title">
+    <div class="me">
+      <div class="me__portrait" aria-hidden="true">
+        <app-logo [size]="120" color="#F3C969"></app-logo>
+        <span>Romain Geffrault<br><small>ex-insomniaque, auteur du blog</small></span>
+      </div>
+      <div class="me__text">
+        <h2 id="me-title" class="sp-eyebrow">Pourquoi me suivre&nbsp;?</h2>
+        <blockquote>« Avec environ 20 ans d'insomnie à mon actif, je ne connais que trop bien les conséquences de celle-ci. »</blockquote>
+        <p>C'est pourquoi, j'ai décidé de lutter contre les troubles du sommeil. J'ai fait énormément de recherche et je me suis pris de passion pour ce sujet.</p>
+        <p>Après de nombreux efforts, j'ai enfin réussi à me guérir de l'insomnie. Je dors régulièrement des nuits de 8&nbsp;h, sans me réveiller.</p>
+        <p>Mais je dois faire très attention, si je ne respecte pas bien tous les facteurs qui influencent le sommeil, je ne dors pas bien. J'ai donc mis en place une routine, qui me permet de m'épanouir dans ma vie et de bien dormir.</p>
+        <p>Et je souhaite que toi aussi, tu puisses t'épanouir pleinement dans ta vie en mettant en place des solutions pour bien dormir. C'est à travers ce blog que je te partage mes connaissances sur le sommeil et que je t'apprends à bien dormir.</p>
+        <p>Une chose est sûre, toutes mes recherches et tous les spécialistes du sommeil sont unanimes. <strong>Tout le monde peut retrouver un sommeil de qualité.</strong></p>
+        <div class="me__actions">
+          <a animateThat sideAnimation="right" class="sp-btn sp-btn--indigo sp-btn--big" routerLink="/bonus">Je veux bien dormir 🌕 !</a>
+          <a class="sp-btn sp-btn--outline sp-btn--big" routerLink="/a-propos">Mon histoire →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

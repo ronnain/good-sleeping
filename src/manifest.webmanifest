@@ -1,8 +1,8 @@
 {
-  "name": "sleeping",
-  "short_name": "sleeping",
-  "theme_color": "#1976d2",
-  "background_color": "#fafafa",
+  "name": "Sommeil Profond",
+  "short_name": "Sommeil Profond",
+  "theme_color": "#0E1330",
+  "background_color": "#0E1330",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

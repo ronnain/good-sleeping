@@ -1,8 +1,8 @@
-import { Component, OnInit, ViewEncapsulation, Inject, PLATFORM_ID  } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, OnDestroy, ViewEncapsulation, Inject, PLATFORM_ID, NgZone } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArticlesService } from '../shared/services/articles.service';
 import { Page, MyArticle, Article } from '../modeles/interfaces.type';
-import { isPlatformBrowser, NgIf, DatePipe } from '@angular/common';
+import { isPlatformBrowser, NgIf, NgFor, DatePipe } from '@angular/common';
 import { HeaderService } from '../shared/services/header.service';
 import { CategoriesService } from '../shared/services/categories.service';
 import { SafeHtmlPipe } from '../shared/pipes/safeHtmlPipe';
@@ -13,6 +13,7 @@ import { SocialNetworkShareButtonsComponent } from '../social-network-share-butt
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { environment } from '../../environments/environment';
 import { EMPTY, of, switchMap } from 'rxjs';
+import { PreparedArticle, prepareArticle } from './article-content';
 
 @Component({
     selector: 'app-article',
@@ -20,14 +21,19 @@ import { EMPTY, of, switchMap } from 'rxjs';
     styleUrls: ['./article.component.css'],
     encapsulation: ViewEncapsulation.None,
     standalone: true,
-    imports: [NgIf, MatProgressBarModule, SocialNetworkShareButtonsComponent, RetrieveMailComponent, CommentComponent, ArticlesComponent, DatePipe, SafeHtmlPipe]
+    imports: [NgIf, NgFor, RouterLink, MatProgressBarModule, SocialNetworkShareButtonsComponent, RetrieveMailComponent, CommentComponent, ArticlesComponent, DatePipe, SafeHtmlPipe]
 })
-export default  class ArticleComponent implements OnInit, Page {
+export default  class ArticleComponent implements OnInit, OnDestroy, Page {
   isBrowser: boolean;
   article: Article;
 
   articleName: string;
   articleContent: string = "Recherche en cours.";
+  /** Contenu découpé (titre, début, fin) + sommaire : voir `prepareArticle`. */
+  prepared: PreparedArticle = prepareArticle(this.articleContent);
+  /** Titre de section visible à l'écran, pour surligner le sommaire. */
+  activeHeadingId: string | null = null;
+  private headingsObserver?: IntersectionObserver;
   articleRetrieve: boolean = false;
   failSave: boolean;
   loading: boolean;
@@ -43,7 +49,8 @@ export default  class ArticleComponent implements OnInit, Page {
     private articlesService: ArticlesService,
     private _router: Router,
     public headerService: HeaderService,
-    private categoriesService: CategoriesService
+    private categoriesService: CategoriesService,
+    private zone: NgZone
     ) {
     this.isBrowser = isPlatformBrowser(platformId);
    }
@@ -66,7 +73,7 @@ export default  class ArticleComponent implements OnInit, Page {
     this.articlesService.getArticleContent(this.articleName).subscribe({
       next: data => {
         if (data) {
-          this.articleContent = data;
+          this.setContent(data);
           this.articleRetrieve = true;
         } else {
           this.failSave = true;
@@ -74,7 +81,7 @@ export default  class ArticleComponent implements OnInit, Page {
         this.loading = false;
       },
       error: err => {
-        this.articleContent = null;
+        this.setContent(null);
         this.loading = false;
         this.failSave = true;
         this.scrollToTop();
@@ -82,6 +89,75 @@ export default  class ArticleComponent implements OnInit, Page {
       complete: () => {
         this.scrollToTop();
       }});
+  }
+
+  get authorName(): string {
+    const author = this.article?.author;
+    return !author || author === 'Romain' ? 'Romain Geffrault' : author;
+  }
+
+  get isRomainAuthor(): boolean {
+    return this.authorName === 'Romain Geffrault';
+  }
+
+  get articlePath(): string {
+    return '/articles/' + this.articleName;
+  }
+
+  /** Date de mise à jour (format API « AAAA-MM-JJ hh:mm:ss »). */
+  get updatedDate(): Date | null {
+    const time = Date.parse(String(this.article?.dateModified ?? '').replace(' ', 'T'));
+    return Number.isNaN(time) ? null : new Date(time);
+  }
+
+  /** Les liens du sommaire gardent un vrai href (SSR, clic molette) ; au clic, défilement doux. */
+  scrollToHeading(event: MouseEvent, id: string) {
+    if (!this.isBrowser || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) {
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) {
+      return;
+    }
+    event.preventDefault();
+    // Refermer le sommaire mobile avant de défiler : sinon la page se décale pendant le défilement.
+    (event.target as HTMLElement).closest('details')?.removeAttribute('open');
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    this.activeHeadingId = id;
+  }
+
+  ngOnDestroy() {
+    this.headingsObserver?.disconnect();
+  }
+
+  private setContent(html: string | null) {
+    this.articleContent = html;
+    this.prepared = prepareArticle(html);
+    this.activeHeadingId = this.prepared.toc[0]?.id ?? null;
+    this.observeHeadings();
+  }
+
+  /** Surligne dans le sommaire la section en cours de lecture (navigateur uniquement). */
+  private observeHeadings() {
+    this.headingsObserver?.disconnect();
+    if (!this.isBrowser || typeof IntersectionObserver === 'undefined' || !this.prepared.toc.length) {
+      return;
+    }
+    // Attendre que le nouveau HTML soit dans le DOM.
+    setTimeout(() => {
+      this.headingsObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) {
+          this.zone.run(() => this.activeHeadingId = (visible.target as HTMLElement).id);
+        }
+      }, { rootMargin: '-80px 0px -65% 0px' });
+      this.prepared.toc
+        .map(item => document.getElementById(item.id))
+        .filter((element): element is HTMLElement => !!element)
+        .forEach(element => this.headingsObserver!.observe(element));
+    });
   }
 
   scrollToTop() {
