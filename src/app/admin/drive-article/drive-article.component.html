@@ -48,7 +48,10 @@
             </div>
 
             <div class="verticalSpace" *ngIf="!articleCreation">
-                <button mat-raised-button class="btnSubmit sendOnlineBTN" color="primary" ><a [href]="'https://sommeilprofond.fr/articles/' + article.articleName + '?deleteCache=true'" target="_blank" class="emptyCacheBtn">Vider le cache de la page</a></button>
+                <button mat-raised-button class="btnSubmit sendOnlineBTN" color="primary" ><a [href]="'/cache-refresh/articles/' + article.articleName" target="_blank" class="emptyCacheBtn">Vider le cache de la page</a></button>
+            </div>
+            <div class="verticalSpace" *ngIf="!articleCreation">
+                <button mat-raised-button class="btnSubmit sendOnlineBTN" color="primary" ><a href="/cache-refresh/articles" target="_blank" class="emptyCacheBtn">Vider le cache de la liste des articles</a></button>
             </div>
 
             <mat-progress-bar mode="query" *ngIf="loading" class="verticalSpace"></mat-progress-bar>
