@@ -1,81 +1,128 @@
-<div class="container article">
-    <div class="col- " id="articleContent">
+<!-- Présentation -->
+<section class="me-hero" aria-labelledby="me-title">
+    <svg class="me-hero__stars" aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+        <circle cx="120" cy="120" r="1.6" fill="#AEB6FF" opacity=".7"></circle>
+        <circle cx="640" cy="70" r="1.2" fill="#fff" opacity=".6"></circle>
+        <circle cx="1320" cy="140" r="1.8" fill="#AEB6FF" opacity=".7"></circle>
+        <circle cx="980" cy="540" r="1.4" fill="#AEB6FF" opacity=".5"></circle>
+        <circle cx="300" cy="520" r="1.2" fill="#fff" opacity=".5"></circle>
+        <circle cx="1200" cy="380" r="1" fill="#F3C969" opacity=".8"></circle>
+        <circle cx="560" cy="400" r="1.2" fill="#AEB6FF" opacity=".5"></circle>
+    </svg>
 
-      <h1>Qui suis-je ?</h1>
+    <div class="sp-wrap me-hero__inner">
+        <div class="me-hero__text">
+            <p class="me-hero__eyebrow">Qui suis-je&nbsp;?</p>
+            <h1 id="me-title">Je suis Romain, <span class="me-hero__accent">et j'ai longtemps mal dormi.</span></h1>
+            <p class="me-hero__lead">Pendant environ 20 ans, l'insomnie a rythmé mes nuits. À force de recherches, j'ai trouvé ce qui marchait pour moi. J'ai créé ce blog pour t'aider, toi aussi, à retrouver un sommeil profond.</p>
+            <div class="me-hero__actions">
+                <a class="sp-btn sp-btn--lune sp-btn--big" routerLink="/bonus">Recevoir le guide gratuit</a>
+                <a class="sp-btn sp-btn--ghost sp-btn--big" routerLink="/articles" [queryParams]="{ categorie: 'quizz' }">Faire un test du sommeil</a>
+            </div>
+        </div>
 
-      <p>Je suis Romain.</p>
-      <p>D'aussi loin que je me rappelle, j'ai toujours eu des problèmes de sommeil.</p>
-      <p>Peut-être que vous rencontrez les mêmes problèmes ?</p>
-      <p>Au moindre bruit, je me réveillais.</p>
-      <p>Je pouvais me réveiller plusieurs fois par nuit jusqu'à 7 fois.</p>
-      <p>De plus, je mettais parfois plusieurs heures avant de me rendormir. Et c'était encore pire en période stressante, examens...</p>
-      <p>A chaque fois, je regardais l'heure et calculais le temps de sommeil restant. Plus la nuit avançait, plus cela était angoissant.</p>
-      <p>Je me voyais déjà le lendemain matin, réveillé par le réveil fatigué pour toute la journée. </p>
-      <p>Pourtant, je faisais comme tout le monde.</p>
-      <p>Mais eux passaient leurs nuits à dormir profondément.</p>
-
-      <img class="imgBook" src="assets/logo/zzzLogo.png" alt="Logo sommeil profond ZZZ">
-
-      <h2>En octobre 2018, j'ai enfin réussi ma première nuit complète.</h2>
-      <p>J'ai commencé par demander des conseils autour de moi.</p>
-      <p>J'appliquais, j'appliquais... mais rien à faire.</p>
-      <p>Puis, j'ai regardé sur Internet.</p>
-      <p>Les conseils, n'étaient pas clairs. Balancés sans explication. Et sans méthode concrète.</p>
-      <p>Bref, un échec...</p>
-      <p>J'en ai eu marre.</p>
-      <p>J'ai décidé d'acheter plein de livres sur le sujet et regarder les études sur le sommeil.</p>
-      <p>J'ai pris des notes et élaboré un plan.</p>
-      <p>J'ai présenté ce plan qui ne payait pas de mine à mon entourage. Personne n'y croyait.</p>
-      <p>J'aurais pu suivre leur avis, mais j'ai essayé.</p>
-      <p>Après tout, ils n'ont jamais fait de recherche sur le sujet. Alors pourquoi les écouter ?</p>
-      <p>Un soir, j'ai suivi exactement le plan.</p>
-      <p>J'ai commencé par l'étape 1... Puis, à 23h30 je suis allé me coucher.</p>
-      <p>Je me suis réveillé le lendemain matin à 6h.</p>
-      <p><strong>Le bonheur d'avoir passé 6h d'affilé à dormir profondément !</strong></p>
-
-      <img class="imgBook" src="assets/logo/sleepingLogo.png" alt="Logo sommeil profond">
-
-      <h2>Vous avez un problème de sommeil ?</h2>
-
-      <p>Avez-vous un des problèmes parmi ceux cités ci-dessous ?</p>
-      <ul>
-        <li>Vous avez du mal à vous endormir le soir ?</li>
-        <li>Vous vous réveillez plusieurs fois par nuit ?</li>
-        <li>Vous mettez du temps à vous rendormir lorsque vous vous réveillez ?</li>
-        <li>Vous avez du mal à vous réveiller le matin ?</li>
-        <li>Vous manquez d'énergie dans la journée ?</li>
-        <li>Vous vous sentez toujours fatigué ?</li>
-        <li>Vous buvez plusieurs tasses de café ?</li>
-        <li>Vous pensez pouvoir améliorer la qualité de votre sommeil ?</li>
-        <li>Vous rattrapez le sommeil en retard le week-end ?</li>
-        <li>Vous voulez optimiser votre énergie dans la journée ?</li>
-      </ul>
-      <p>Si vous répondez oui à une ou plusieurs de ces questions.</p>
-      <p><strong>Je peux vous aider !</strong></p>
-
-      <p>Les médecins du sommeil sont unanimes.</p>
-      <p><strong>Tout le monde peut retrouver un sommeil de qualité.</strong></p>
-
-      <p>J'avais plusieurs des problèmes cités ci-dessus.</p>
-      <p>Grâce à mes nombreuses recherches.</p>
-      <p><strong>Je les ai tous résolus.</strong></p>
-
-      <p>Je passe mes nuits à dormir profondément.</p>
-      <p>Je me réveille en pleine forme le matin sans réveil.</p>
-      <p><strong>Vous aussi vous avez le droit à un sommeil profond !</strong></p>
-
-      <p>Ici, je ne vous conseillerai <strong>pas de médicament, pas de somnifère</strong>.</p>
-      <p><strong>Vous allez améliorer votre qualité de sommeil naturellement.</strong></p>
-
-      <h2>Pour commencer à améliorer votre sommeil</h2>
-      <p>Vous pouvez récupérer le bonus que vous pouvez trouver en bas de la page.</p>
-      <p>Appliquez ces premiers conseils.</p>
-      <p>Vous devriez déjà avoir des résultats.</p>
-      <p>Puis regardez régulièrement les articles postés sur le site Sommeil Profond.</p>
-      <p>Si vous voulez aller plus loin. Je proposerai du contenu pour vous aider.</p>
-
-      <div class="divMailRetrieve leftAlign">
-        <app-retrieve-mail></app-retrieve-mail>
-      </div>
+        <aside class="facts" aria-label="Mon parcours en bref">
+            <dl class="facts__list">
+                <div class="facts__item" *ngFor="let fact of facts">
+                    <dt class="facts__value">{{ fact.value }}</dt>
+                    <dd class="facts__label">{{ fact.label }}</dd>
+                </div>
+            </dl>
+        </aside>
     </div>
-  </div>
+</section>
+
+<div class="me-body">
+
+    <!-- Mon histoire -->
+    <section class="sp-wrap story" aria-labelledby="story-title">
+        <h2 id="story-title" class="sp-eyebrow story__eyebrow">Mon histoire</h2>
+
+        <article class="chapter" *ngFor="let chapter of chapters; let i = index" [class.chapter--reverse]="i % 2 === 1">
+            <div class="chapter__media">
+                <img [src]="chapter.illustration" alt="" width="640" height="400" loading="lazy" decoding="async">
+            </div>
+            <div class="chapter__text">
+                <p class="chapter__kicker"><span class="chapter__num" aria-hidden="true">{{ i + 1 }}</span>{{ chapter.kicker }}</p>
+                <h3 class="chapter__title">{{ chapter.title }}</h3>
+                <p *ngFor="let paragraph of chapter.paragraphs">{{ paragraph }}</p>
+                <blockquote class="chapter__highlight" *ngIf="chapter.highlight">{{ chapter.highlight }}</blockquote>
+            </div>
+        </article>
+    </section>
+
+    <!-- Tu te reconnais ? -->
+    <section class="sp-wrap recognize" aria-labelledby="recognize-title">
+        <div class="recognize__card">
+            <div class="recognize__head">
+                <h2 id="recognize-title">Tu te reconnais&nbsp;?</h2>
+                <p>Peut-être que tu vis la même chose que moi. As-tu l'un de ces problèmes&nbsp;?</p>
+            </div>
+            <ul class="recognize__list">
+                <li *ngFor="let question of questions">{{ question }}</li>
+            </ul>
+            <div class="recognize__answer">
+                <p><strong>Si tu as répondu oui à une ou plusieurs de ces questions, je peux t'aider.</strong></p>
+                <p>J'avais plusieurs de ces problèmes. Grâce à mes recherches, je les ai tous résolus.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ma façon d'aider -->
+    <section class="sp-wrap principles" aria-labelledby="principles-title">
+        <h2 id="principles-title">Comment je t'aide</h2>
+        <ul class="principles__list">
+            <li class="principle" *ngFor="let principle of principles">
+                <h3 class="principle__title">{{ principle.title }}</h3>
+                <p class="principle__text">{{ principle.text }}</p>
+            </li>
+        </ul>
+
+        <div class="medical" role="note" aria-labelledby="medical-title">
+            <svg class="medical__icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+            <div>
+                <p id="medical-title" class="medical__title">Ce blog ne remplace pas un avis médical</p>
+                <p class="medical__text">Je partage mon expérience personnelle et des conseils d'hygiène du sommeil. Ils ne remplacent pas l'avis d'un médecin&nbsp;: si tes troubles persistent, parles-en à un professionnel de santé.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Par où commencer -->
+    <section class="sp-wrap start" aria-labelledby="start-title">
+        <div class="start__head">
+            <h2 id="start-title">Par où commencer&nbsp;?</h2>
+            <p>Récupère le guide gratuit et applique ces premiers conseils&nbsp;: tu devrais déjà voir des résultats. Ensuite, fais un test et lis les articles du blog.</p>
+        </div>
+
+        <div class="start__grid">
+            <div class="guide-box">
+                <img class="guide-box__img" src="/assets/illustrations/guide.svg" alt="" width="640" height="400" loading="lazy" decoding="async">
+                <div class="guide-box__body">
+                    <p class="guide-box__kicker">Guide gratuit</p>
+                    <h3 class="guide-box__title">Le Guide du Bon Dormeur</h3>
+                    <p class="guide-box__text">Une journée type, heure par heure, pour retrouver des nuits complètes et réparatrices.</p>
+                    <div class="guide-box__form">
+                        <app-retrieve-mail variant="hero"></app-retrieve-mail>
+                    </div>
+                    <a class="guide-box__link" routerLink="/bonus">Voir ce que contient le guide →</a>
+                </div>
+            </div>
+
+            <div class="tests-box">
+                <h3 class="tests-box__title">Teste ton sommeil</h3>
+                <ul class="tests-box__list">
+                    <li *ngFor="let quiz of quizzes">
+                        <a class="quiz-link" [routerLink]="quiz.path">
+                            <img class="quiz-link__img" [src]="quiz.illustration" alt="" width="96" height="60" loading="lazy" decoding="async">
+                            <span class="quiz-link__text">
+                                <span class="quiz-link__title">{{ quiz.title }}</span>
+                                <span class="quiz-link__hint">{{ quiz.hint }}</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+                <a class="sp-btn sp-btn--outline tests-box__more" routerLink="/articles">Lire les articles du blog →</a>
+            </div>
+        </div>
+    </section>
+</div>

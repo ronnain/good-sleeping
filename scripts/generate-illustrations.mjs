@@ -4,7 +4,7 @@
  *
  *   node scripts/generate-illustrations.mjs
  *
- * Sortie : src/assets/illustrations/<theme>-<n>.svg (+ guide.svg).
+ * Sortie : src/assets/illustrations/<theme>-<n>.svg (+ guide.svg, a-propos-*.svg).
  * Aucune illustration ne contient de texte : le titre reste en HTML.
  * Le rendu est déterministe (étoiles tirées d'une graine fixe), donc
  * relancer le script ne change pas les fichiers.
@@ -242,6 +242,20 @@ const MOTIFS = {
       + `<g fill="${p.accent}"><circle cx="${cx - 40}" cy="200" r="4"/><circle cx="${cx + 52}" cy="190" r="3"/><circle cx="${cx - 14}" cy="176" r="2.5"/></g>`;
   },
 
+  // Lever du jour : la lune s'efface, le soleil se lève (première nuit complète)
+  dawn(p, rand) {
+    let rays = '';
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI + (i + 1) * (Math.PI / 10);
+      rays += `<path d="M${r1(320 + Math.cos(a) * 104)} ${r1(300 + Math.sin(a) * 104)}L${r1(320 + Math.cos(a) * 150)} ${r1(300 + Math.sin(a) * 150)}"/>`;
+    }
+    return `<g opacity=".35">${stars(rand, p, 14, { yMax: 140, avoid: [150, 120, 490, 320] })}</g>`
+      + `<g opacity=".45">${moon(116, 88, 54, p.detail)}</g>`
+      + `<g stroke="${PALETTES.nuit.accent}" stroke-width="7" stroke-linecap="round" opacity=".7">${rays}</g>`
+      + `<circle cx="320" cy="300" r="86" fill="${PALETTES.nuit.accent}"/>`
+      + hills(p);
+  },
+
   // Jauge (tests)
   gauge(p, rand, v) {
     const cx = 320;
@@ -315,6 +329,19 @@ for (const [theme, variants] of Object.entries(THEMES)) {
     writeFileSync(file, svg(body, palette.bg, 'Illustration'));
     total++;
   });
+}
+
+/* Page /a-propos : les trois temps de l'histoire de Romain. */
+const ABOUT = {
+  'a-propos-nuits': ['clock', 'nuit'],
+  'a-propos-recherches': ['book', 'indigo'],
+  'a-propos-premiere-nuit': ['dawn', 'brume'],
+};
+for (const [name, [motif, paletteName]] of Object.entries(ABOUT)) {
+  const palette = PALETTES[paletteName];
+  const seed = [...name].reduce((acc, c) => acc * 31 + c.charCodeAt(0), 7);
+  writeFileSync(join(OUT, `${name}.svg`), svg(MOTIFS[motif](palette, rng(seed), 0), palette.bg, 'Illustration'));
+  total++;
 }
 
 /* Couverture du guide (page /bonus) : nuit, lune, collines, livre ouvert. */
