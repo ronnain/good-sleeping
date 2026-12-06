@@ -2,25 +2,20 @@ import { Component, OnInit } from '@angular/core';
 import { DatePipe, NgFor, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Article, Page } from '../modeles/interfaces.type';
-import { CATEGORIES } from '../modeles/categories-list.type';
 import { HeaderService } from '../shared/services/header.service';
 import { ArticlesService } from '../shared/services/articles.service';
 import { RetrieveMailComponent } from '../shared/retrieve-mail/retrieve-mail.component';
 import { AnimateThatDirective } from '../shared/directives/animation.directive';
 import { LogoComponent } from '../shared/component/logo/logo.component';
 import { environment } from '../../environments/environment';
+import { QUIZZES, QuizLink } from '../shared/quizzes';
+import { articleCategoryLabel, articleIllustration } from '../shared/illustrations/article-illustration';
 
 interface StartTile {
   label: string;
   category: string;
   categoryLabel: string;
   icon: 'clock' | 'moon' | 'battery' | 'wave';
-}
-
-interface QuizLink {
-  path: string;
-  title: string;
-  hint: string;
 }
 
 @Component({
@@ -35,7 +30,6 @@ export default class HomeComponent implements OnInit, Page {
   title = "Le blog pour retrouver un sommeil réparateur et être en pleine forme"
   metaDesc = "Ton guide du sommeil pour être en pleine forme. Dans chaque publication, je t'apprends à bien dormir et je réponds à toutes tes questions.";
   shareImg = environment.siteUrl + "/assets/img/homeBanniere/xl.jpg";
-  imgPath = environment.serverConfig.imgPath;
 
   /** « Par où commencer ? » : chaque tuile ouvre la liste filtrée sur une catégorie. */
   readonly startTiles: StartTile[] = [
@@ -45,12 +39,7 @@ export default class HomeComponent implements OnInit, Page {
     { label: 'Je ronfle, apnée du sommeil ?', category: 'apnee', categoryLabel: 'Apnées du sommeil', icon: 'wave' },
   ];
 
-  readonly quizzes: QuizLink[] = [
-    { path: '/articles/test-chronotype-animal', title: 'Chronotype animal', hint: 'Lion, ours, loup ou dauphin ?' },
-    { path: '/articles/test-depistage-apnee-sommeil', title: "Dépistage de l'apnée", hint: '13 questions' },
-    { path: '/articles/test-severite-insomnie', title: "Sévérité de l'insomnie", hint: 'Où en es-tu vraiment ?' },
-    { path: '/articles/test-chronotype', title: 'Test chronotype', hint: 'Plutôt du matin ou du soir ?' },
-  ];
+  readonly quizzes: QuizLink[] = QUIZZES;
 
   latestArticles: Article[] = [];
   articlesCount = 0;
@@ -79,8 +68,12 @@ export default class HomeComponent implements OnInit, Page {
   }
 
   categoryLabel(article: Article): string {
-    const first = String(article.categories ?? '').split(',')[0]?.trim();
-    return CATEGORIES.find(category => category.categoryName === first)?.label ?? 'Article';
+    return articleCategoryLabel(article);
+  }
+
+  /** Illustration sans texte (les anciennes vignettes avaient le titre incrusté). */
+  illustration(article: Article): string {
+    return articleIllustration(article);
   }
 
   /** Les dates de l'API sont au format « AAAA-MM-JJ hh:mm:ss ». */

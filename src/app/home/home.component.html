@@ -65,11 +65,9 @@
     </div>
     <div class="latest">
       <a class="post post--featured" *ngIf="latestArticles[0] as featured" [routerLink]="['/articles', featured.articleName]">
-        <picture class="post__media">
-          <source media="(min-width: 992px)" [attr.srcset]="imgPath + featured.img + '/articles/l.jpg'">
-          <source media="(min-width: 576px)" [attr.srcset]="imgPath + featured.img + '/articles/m.jpg'">
-          <img [src]="imgPath + featured.img + '/articles/s.jpg'" [alt]="featured.imgTitle || featured.title" loading="lazy" decoding="async">
-        </picture>
+        <div class="post__media">
+          <img [src]="illustration(featured)" alt="" width="640" height="400" loading="lazy" decoding="async">
+        </div>
         <div class="post__body">
           <div class="post__meta">
             <span class="sp-chip">{{ categoryLabel(featured) }}</span>

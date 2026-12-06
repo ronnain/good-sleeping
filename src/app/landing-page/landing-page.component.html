@@ -1,14 +1,127 @@
-<div class="section" [ngClass]="{'backgroundFeather' : !themeColorService.isDarkThemeSelected}" aria-label="Plume blanche légère">
-    <div class="container">
-        <div class="flex-wrap align-items-center block">
-            <div class="no-border transparent">
-                <div class="center">
-                    <h1>{{bonusTitle}}</h1>
+<!-- Promesse + formulaire -->
+<section class="bonus-hero" aria-labelledby="bonus-title">
+    <svg class="bonus-hero__stars" aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+        <circle cx="120" cy="160" r="1.6" fill="#AEB6FF" opacity=".7"></circle>
+        <circle cx="660" cy="90" r="1.2" fill="#fff" opacity=".6"></circle>
+        <circle cx="1320" cy="140" r="1.8" fill="#AEB6FF" opacity=".7"></circle>
+        <circle cx="980" cy="640" r="1.4" fill="#AEB6FF" opacity=".5"></circle>
+        <circle cx="300" cy="620" r="1.2" fill="#fff" opacity=".5"></circle>
+        <circle cx="1220" cy="420" r="1" fill="#F3C969" opacity=".8"></circle>
+        <circle cx="560" cy="480" r="1.2" fill="#AEB6FF" opacity=".5"></circle>
+    </svg>
+
+    <div class="sp-wrap bonus-hero__inner">
+        <div class="bonus-hero__text">
+            <p class="bonus-hero__eyebrow">Guide gratuit · PDF de 10 pages</p>
+            <h1 id="bonus-title">Le Guide du Bon Dormeur&nbsp;: <span class="bonus-hero__accent">ton programme pour retrouver un sommeil de qualité</span></h1>
+            <p class="bonus-hero__lead">Une journée type, heure par heure, pour <strong>t'endormir facilement</strong>, <strong>ne plus te réveiller la nuit</strong> et te lever en forme. Testée et approuvée par un ancien insomniaque.</p>
+
+            <div class="bonus-hero__form" id="guide-form">
+                <p class="bonus-hero__form-title">Reçois le guide par e-mail</p>
+                <app-retrieve-mail variant="hero"></app-retrieve-mail>
+            </div>
+            <ul class="bonus-hero__note">
+                <li>Gratuit</li>
+                <li>Envoyé en quelques minutes</li>
+                <li>Désinscription en 1 clic</li>
+            </ul>
+        </div>
+
+        <div class="bonus-hero__book-wrap" aria-hidden="true">
+            <div class="guide-book">
+                <img class="guide-book__img" src="/assets/illustrations/guide.svg" alt="" width="640" height="400" decoding="async">
+                <div class="guide-book__body">
+                    <div class="guide-book__kicker">Guide gratuit</div>
+                    <div class="guide-book__title">Le Guide du Bon Dormeur</div>
+                    <div class="guide-book__desc">Une journée type, heure par heure, pour retrouver des nuits complètes et réparatrices.</div>
+                </div>
+                <div class="guide-book__author">
+                    <app-logo [size]="22" color="#2A3394"></app-logo>
+                    Romain Geffrault
                 </div>
             </div>
         </div>
-        <div class="divMailRetrieve">
-            <app-retrieve-mail></app-retrieve-mail>
-        </div>
     </div>
+</section>
+
+<div class="bonus-body">
+
+    <!-- Aperçu du guide -->
+    <section class="sp-wrap preview" aria-labelledby="preview-title">
+        <div class="preview__head">
+            <p class="sp-eyebrow">Aperçu</p>
+            <h2 id="preview-title">Ce que tu trouveras dans le guide</h2>
+            <p>Pas une liste de conseils de plus&nbsp;: un planning à suivre, qui réunit les bonnes habitudes et les facteurs qui jouent sur ton sommeil.</p>
+        </div>
+
+        <div class="preview__grid">
+            <figure class="page-sample">
+                <div class="page-sample__sheet" aria-hidden="true">
+                    <div class="page-sample__kicker">Mode d'emploi</div>
+                    <div class="page-sample__title">Ta journée idéale en un coup d'œil</div>
+                    <ol class="page-sample__list">
+                        <li *ngFor="let step of day">
+                            <span class="page-sample__time">{{ step.time }}</span>
+                            <span class="page-sample__label">{{ step.label }}</span>
+                        </li>
+                    </ol>
+                </div>
+                <figcaption class="page-sample__caption">Extrait de la page 3. La suite (soir et coucher) est dans le guide.</figcaption>
+            </figure>
+
+            <ol class="chapters">
+                <li class="chapter" *ngFor="let chapter of chapters; let i = index">
+                    <span class="chapter__num" aria-hidden="true">{{ i + 1 }}</span>
+                    <div>
+                        <h3 class="chapter__title">{{ chapter.title }}</h3>
+                        <p class="chapter__text">{{ chapter.text }}</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Auteur -->
+    <section class="sp-wrap author" aria-labelledby="author-title">
+        <div class="author__card">
+            <div class="author__badge" aria-hidden="true">
+                <app-logo [size]="72" color="#F3C969"></app-logo>
+            </div>
+            <div class="author__text">
+                <h2 id="author-title" class="sp-eyebrow">Écrit par un ancien insomniaque</h2>
+                <blockquote>«&nbsp;Le moindre bruit me réveillait, parfois jusqu'à sept fois par nuit.&nbsp;»</blockquote>
+                <p>Je suis Romain. Après une vingtaine d'années d'insomnie, je dors aujourd'hui des nuits de 8&nbsp;h sans me réveiller. Ce guide rassemble la routine qui m'a permis d'y arriver, pour que tu puisses la mettre en place à ton tour.</p>
+                <a class="author__link" routerLink="/a-propos">Mon histoire →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réassurance -->
+    <section class="sp-wrap trust" aria-labelledby="trust-title">
+        <h2 id="trust-title" class="sp-visually-hidden">Ce qu'il faut savoir avant de t'inscrire</h2>
+        <ul class="trust__list">
+            <li class="trust__item" *ngFor="let item of reassurances">
+                <svg class="trust__icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path *ngIf="item.icon === 'gift'" d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"></path>
+                    <path *ngIf="item.icon === 'mail'" d="M3 6h18v12H3zM3 7l9 6 9-6"></path>
+                    <path *ngIf="item.icon === 'exit'" d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"></path>
+                    <path *ngIf="item.icon === 'lock'" d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3M12 15v2"></path>
+                </svg>
+                <div>
+                    <h3 class="trust__title">{{ item.title }}</h3>
+                    <p class="trust__text">{{ item.text }}</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Rappel final -->
+    <section class="sp-wrap final" aria-labelledby="final-title">
+        <div class="final__card">
+            <h2 id="final-title">Prêt à retrouver des nuits complètes&nbsp;?</h2>
+            <p>Commence par une habitude, puis une autre. Les premiers résultats arrivent souvent au bout d'une semaine.</p>
+            <button type="button" class="sp-btn sp-btn--lune sp-btn--big" (click)="scrollToForm()">Recevoir le guide gratuit</button>
+        </div>
+        <p class="final__disclaimer">Ce guide partage une expérience personnelle et des conseils d'hygiène du sommeil. Il ne remplace pas l'avis d'un médecin&nbsp;: si tes troubles persistent, parles-en à un professionnel de santé.</p>
+    </section>
 </div>

@@ -437,38 +437,9 @@
     letter-spacing: -0.02em;
 }
 
-.article-page .read-more .articles-page .section-background,
-.article-page .read-more .articles-page .section-categories {
-    display: none;
-}
-
-.article-page .read-more .articlesList {
-    margin-top: 16px;
-    padding: 0;
-}
-
-.article-page .read-more .list-group-item {
-    background: #fff;
-    border: 1px solid var(--sp-line);
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.article-page .read-more .articles-title {
-    font-family: var(--font-ui);
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--sp-text);
-    text-decoration: none;
-}
-
-.article-page .read-more .articles-title:hover {
-    color: var(--sp-indigo);
-}
-
-.article-page .read-more .articlesList img {
-    border-radius: 12px;
+.article-page .read-more app-articles {
+    display: block;
+    margin-top: 24px;
 }
 
 /* ---------- Barre « guide gratuit » (mobile) ---------- */
