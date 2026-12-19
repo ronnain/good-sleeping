@@ -40,6 +40,10 @@ export default  class ArticleComponent implements OnInit, OnDestroy, Page {
 
   isLoadedFromArticle: boolean = false;
 
+  /** Vrai pendant la petite transition de fermeture de la barre « guide gratuit ». */
+  guideBarClosing = false;
+  private guideBarTimer?: ReturnType<typeof setTimeout>;
+
   articleUrl: string;
   sharedArticleImg: string;
 
@@ -54,6 +58,25 @@ export default  class ArticleComponent implements OnInit, OnDestroy, Page {
     ) {
     this.isBrowser = isPlatformBrowser(platformId);
    }
+
+  /**
+   * Ferme la barre « guide gratuit » et retient la fermeture 7 jours (localStorage).
+   * L'attribut data-guide-bar sur <html> est lu par la règle CSS qui masque la barre :
+   * il est aussi posé très tôt par le script de index.html pour les visites suivantes.
+   */
+  closeGuideBar() {
+    if (!this.isBrowser || this.guideBarClosing) {
+      return;
+    }
+    this.guideBarClosing = true;
+    try {
+      localStorage.setItem('sp-guide-bar-closed-at', String(Date.now()));
+    } catch { /* stockage indisponible : la barre reste fermée pour cette visite seulement */ }
+    this.guideBarTimer = setTimeout(() => {
+      document.documentElement.setAttribute('data-guide-bar', 'closed');
+      this.guideBarClosing = false;
+    }, 250);
+  }
 
   ngOnInit() {
     this.loadArticle();
@@ -128,6 +151,7 @@ export default  class ArticleComponent implements OnInit, OnDestroy, Page {
   }
 
   ngOnDestroy() {
+    clearTimeout(this.guideBarTimer);
     this.headingsObserver?.disconnect();
   }
 

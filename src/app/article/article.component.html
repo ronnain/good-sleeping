@@ -113,8 +113,11 @@
   </section>
 
   <!-- Barre fixe « guide gratuit » (mobile) -->
-  <div class="guide-bar">
+  <div class="guide-bar" [class.guide-bar--closing]="guideBarClosing">
     <span class="guide-bar__text">Le guide gratuit pour mieux dormir</span>
     <a class="sp-btn sp-btn--lune guide-bar__btn" routerLink="/bonus">Je le veux</a>
+    <button type="button" class="guide-bar__close" aria-label="Fermer" (click)="closeGuideBar()">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </div>

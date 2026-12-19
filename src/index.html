@@ -2,6 +2,16 @@
 <html lang="fr">
 <head>
   <script>
+    /* Barre « guide gratuit » fermée il y a moins de 7 jours : on le note sur <html> avant le
+       premier rendu, pour que le HTML en cache (qui contient toujours la barre) ne la montre pas. */
+    try {
+      var closedAt = Number(localStorage.getItem('sp-guide-bar-closed-at'));
+      if (closedAt && Date.now() - closedAt < 7 * 24 * 60 * 60 * 1000) {
+        document.documentElement.setAttribute('data-guide-bar', 'closed');
+      }
+    } catch (e) {}
+  </script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
